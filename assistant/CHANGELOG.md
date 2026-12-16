@@ -7,6 +7,10 @@
   restyled with CSS variables, or by your own for any card you name (`own`). `insurgeCatalog()`
   for a renderer set up by hand; the catalog as `a2ui/catalog.json`. `@a2ui/react` and
   `@a2ui/web_core` are optional peers.
+- The data board's charts, tables and figures in your chat: `Chart`, `Table` and `Figures` in the
+  catalog (with A2UI's own `Column`, `Row`, `Card`, `Text` and `Divider` for a view that lays
+  several out), drawn by default components or by yours (`own.Chart`…); `ChartData`, `TableData`,
+  `FiguresData` and `formatValue()`.
 - `chat({ a2ui: "insurge" | "basic" })`, `on("a2ui")` and `a2ui()` in the types, and `a2ui` among
   the calls that may be made before the tag has loaded.
 

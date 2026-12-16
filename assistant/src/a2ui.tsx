@@ -5,8 +5,9 @@
 //   const cards = useInsurgeCards();                 // the cards up now
 //   return <>{messages}{cards.map((s) => <A2uiSurface key={s.id} surface={s} />)}</>;
 //
-// Each card of ours (SaveCard, OpenQuestion, JobCard, Choices) is drawn by a
-// default component here, restyled with CSS variables, or by one of yours:
+// Each card of ours (SaveCard, OpenQuestion, JobCard, Choices, and the data
+// board's Chart, Table and Figures) is drawn by a default component here,
+// restyled with CSS variables, or by one of yours:
 //
 //   useInsurgeCards({ own: { JobCard: MyJobCard } });
 //
@@ -24,8 +25,37 @@ import { takeAway } from "./index";
 import type { A2uiAction, A2uiMessage, A2uiTaken } from "./index";
 import { useAssistant } from "./react";
 import doc from "./a2ui-catalog.json";
+import {
+  BOARD_STYLES,
+  DefaultChart,
+  DefaultFigures,
+  DefaultTable,
+  type ChartData,
+  type ChartProps,
+  type FiguresData,
+  type FiguresProps,
+  type TableData,
+  type TableProps,
+} from "./a2uiBoard";
 
 export { A2uiSurface };
+export {
+  DefaultChart,
+  DefaultFigures,
+  DefaultTable,
+  chartColumns,
+  formatValue,
+  type BoardKey,
+  type BoardSource,
+  type Cell,
+  type ChartData,
+  type ChartKind,
+  type ChartProps,
+  type FiguresData,
+  type FiguresProps,
+  type TableData,
+  type TableProps,
+} from "./a2uiBoard";
 
 /** Our catalog's id: chat({ a2ui: "insurge" }) cards carry it. */
 export const CATALOG_ID: string = doc.catalogId;
@@ -128,6 +158,10 @@ export interface OwnCards {
   OpenQuestion?: FC<OpenQuestionProps>;
   JobCard?: FC<JobCardProps>;
   Choices?: FC<ChoicesProps>;
+  /** The data board's chart: yours to draw it with your own chart library. */
+  Chart?: FC<ChartProps>;
+  Table?: FC<TableProps>;
+  Figures?: FC<FiguresProps>;
 }
 
 /** A label with its {places} filled. */
@@ -351,7 +385,7 @@ const STYLES = `
 .ins-btn.ins-primary,.ins-pick[aria-checked=true]{background:var(--_accent);border-color:var(--_accent);color:var(--_on-accent)}
 .ins-btn:hover,.ins-pick:hover{border-color:var(--_accent)}
 .ins-btn:focus-visible,.ins-pick:focus-visible,.ins-input input:focus-visible{outline:2px solid var(--_accent);outline-offset:2px}
-`;
+${BOARD_STYLES}`;
 
 /** Our cards' default styles, added to the page once (the hook does it). */
 export function injectInsurgeCardStyles(): void {
@@ -376,7 +410,11 @@ const press = (f: unknown) => () => {
 /** Our catalog for A2UI's React renderer, drawn by the defaults here or by
  *  your own component for any card you name. */
 export function insurgeCatalog(own: OwnCards = {}): Catalog<ReactCatalogComponent> {
-  const loaded = Catalog.fromJson(doc, "1.0");
+  // The layout components are A2UI's basic ones, which our catalog refers to:
+  // their definitions and drawing come from the basic catalog.
+  const comps = (doc as { components: Record<string, Record<string, unknown>> }).components;
+  const layout = Object.keys(comps).filter((n) => "$ref" in comps[n]);
+  const loaded = Catalog.fromJson({ ...doc, components: Object.fromEntries(Object.entries(comps).filter(([n]) => !layout.includes(n))) }, "1.0");
   const api = (name: string) => {
     const a = loaded.components.get(name);
     if (!a) throw new Error(`the Insurge catalog has no ${name}`);
@@ -416,6 +454,21 @@ export function insurgeCatalog(own: OwnCards = {}): Catalog<ReactCatalogComponen
         press(p.choose)();
       };
       return <Pick card={p.card as ChoicesData} choose={choose} />;
+    }),
+    ...([
+      ["Chart", own.Chart ?? DefaultChart],
+      ["Table", own.Table ?? DefaultTable],
+      ["Figures", own.Figures ?? DefaultFigures],
+    ] as [string, FC<{ block: ChartData & TableData & FiguresData; words: Words }>][]).map(([name, Draw]) =>
+      createComponentImplementation(api(name), ({ props }) => {
+        const p = props as Bound;
+        return p.block ? <Draw block={p.block} words={words(p.words)} /> : null;
+      }),
+    ),
+    ...layout.map((n) => {
+      const basic = basicCatalog.components.get(n);
+      if (!basic) throw new Error(`A2UI's basic catalog has no ${n}`);
+      return basic;
     }),
   ];
   return new Catalog<ReactCatalogComponent>(CATALOG_ID, "1.0", impls as ReactCatalogComponent[]);

@@ -100,6 +100,12 @@ useInsurgeCards({ own: { JobCard: MyChecklist, Choices: MyQuickReplies } });
 function MyChecklist({ card, words, mode, checkStep, stop }: JobCardProps) { … }
 ```
 
+The data board's answers are cards too: `Chart`, `Table` and `Figures`. The default chart draws
+bars, lines, areas, pies and donuts in plain SVG (the series take `--insurge-chart-1` to `-6`), and
+every other kind as the table of its numbers; to draw them with your own chart library, name
+yours: `own: { Chart: MyChart }`. Its `block` is a `ChartData`: the kind, `x`, `series`, `unit` and
+`rows`, the same numbers our board shows.
+
 Each gets the card's data (`SaveCardData`, `OpenQuestionData`, `JobCardData`, `ChoicesData`), its
 labels in the person's language (`words`, with `say(words, key, fill)` to fill a label's
 places), and plain functions for what can be pressed. The catalog itself is

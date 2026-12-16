@@ -5,7 +5,7 @@
   "protocolVersion": "1.0",
   "title": "Insurge assistant cards",
   "description": "The cards of the Insurge in-app assistant, for a page that draws them with components of its own.",
-  "instructions": "Cards of the Insurge assistant, drawn by the page it works in. They are built\nby the assistant's server from its own cards and are not written by a model.\n\nEach component's data is at /card in its surface's data model, in the shape\nnamed in its description ($defs). Writable values (OpenQuestion's /values,\nJobCard's /want, Choices' /picked) are set by the page's component before it\ndispatches the action that reads them. /words holds the card's labels in the\nperson's language, for a component that has none of its own.\n\nA save is never said yes to here. SaveCard's `review` only brings the\nassistant's own card forward, where the save's button is; draw SaveCard as a\nsummary of what will be saved and, after the yes, of how it went.\n",
+  "instructions": "Cards of the Insurge assistant, drawn by the page it works in. They are built\nby the assistant's server from its own cards and are not written by a model.\n\nEach component's data is at /card in its surface's data model, in the shape\nnamed in its description ($defs). Writable values (OpenQuestion's /values,\nJobCard's /want, Choices' /picked) are set by the page's component before it\ndispatches the action that reads them. /words holds the card's labels in the\nperson's language, for a component that has none of its own.\n\nChart, Table and Figures are the outputs of the assistant's data board: the\nnumbers come from the data it read, never from a model. Their data is at\n/block (in a view, /blocks/<component id>): a ChartData, TableData or\nFiguresData. A board view lays them out with A2UI's basic Column, Row, Card,\nText and Divider, which this catalog takes from the basic catalog as they are.\nA Chart the page cannot draw may be drawn as the table of its rows.\n\nA save is never said yes to here. SaveCard's `review` only brings the\nassistant's own card forward, where the save's button is; draw SaveCard as a\nsummary of what will be saved and, after the yes, of how it went.\n",
   "components": {
     "SaveCard": {
       "type": "object",
@@ -29,6 +29,9 @@
         "words": {
           "$ref": "common_types.json#/$defs/DynamicValue",
           "description": "Its labels in the person's language (a Words), bound to /words."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
       },
       "required": [
@@ -63,6 +66,9 @@
         "words": {
           "$ref": "common_types.json#/$defs/DynamicValue",
           "description": "Its labels in the person's language (a Words), bound to /words."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
       },
       "required": [
@@ -102,6 +108,9 @@
         "words": {
           "$ref": "common_types.json#/$defs/DynamicValue",
           "description": "Its labels in the person's language (a Words), bound to /words."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
       },
       "required": [
@@ -130,6 +139,9 @@
         "choose": {
           "$ref": "common_types.json#/$defs/Action",
           "description": "They pressed it."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
         }
       },
       "required": [
@@ -138,6 +150,93 @@
         "picked",
         "choose"
       ]
+    },
+    "Chart": {
+      "type": "object",
+      "description": "A chart from the assistant's data board. block is a ChartData: chart is the kind (bar, line, pie…), x the column along the bottom or the slices, series the number columns, rows the values by those keys, unit how they read (\"₹\" before, anything else after).",
+      "properties": {
+        "component": {
+          "const": "Chart"
+        },
+        "block": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A ChartData, bound to /block or /blocks/<id>."
+        },
+        "words": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Its labels in the person's language (a Words), bound to /words."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "component",
+        "block"
+      ]
+    },
+    "Table": {
+      "type": "object",
+      "description": "A table from the assistant's data board. block is a TableData: columns in order, rows by column key, total_rows how many the data has (rows may be fewer).",
+      "properties": {
+        "component": {
+          "const": "Table"
+        },
+        "block": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A TableData, bound to /block or /blocks/<id>."
+        },
+        "words": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Its labels in the person's language (a Words), bound to /words."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "component",
+        "block"
+      ]
+    },
+    "Figures": {
+      "type": "object",
+      "description": "Up to four headline figures from the assistant's data board. block is a FiguresData.",
+      "properties": {
+        "component": {
+          "const": "Figures"
+        },
+        "block": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A FiguresData, bound to /block or /blocks/<id>."
+        },
+        "words": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Its labels in the person's language (a Words), bound to /words."
+        },
+        "weight": {
+          "$ref": "#/$defs/Weight"
+        }
+      },
+      "required": [
+        "component",
+        "block"
+      ]
+    },
+    "Column": {
+      "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/components/Column"
+    },
+    "Row": {
+      "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/components/Row"
+    },
+    "Card": {
+      "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/components/Card"
+    },
+    "Text": {
+      "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/components/Text"
+    },
+    "Divider": {
+      "$ref": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json#/components/Divider"
     }
   },
   "functions": {},
@@ -155,6 +254,30 @@
         },
         {
           "$ref": "#/components/Choices"
+        },
+        {
+          "$ref": "#/components/Chart"
+        },
+        {
+          "$ref": "#/components/Table"
+        },
+        {
+          "$ref": "#/components/Figures"
+        },
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Row"
+        },
+        {
+          "$ref": "#/components/Card"
+        },
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/Divider"
         }
       ],
       "discriminator": {
@@ -559,6 +682,285 @@
         "items"
       ],
       "additionalProperties": false
+    },
+    "ChartData": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "chart": {
+          "enum": [
+            "bar",
+            "stacked_bar",
+            "line",
+            "area",
+            "pie",
+            "donut",
+            "scatter",
+            "calendar",
+            "treemap",
+            "sankey",
+            "funnel",
+            "gauge",
+            "combo",
+            "small_multiples"
+          ]
+        },
+        "horizontal": {
+          "type": "boolean"
+        },
+        "x": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "category",
+                "time",
+                "number"
+              ]
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        "series": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Key"
+          }
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rows": {
+          "$ref": "#/$defs/Rows"
+        },
+        "group": {
+          "$ref": "#/$defs/Key"
+        },
+        "to": {
+          "$ref": "#/$defs/Key"
+        },
+        "point_label": {
+          "type": "string"
+        },
+        "inner": {
+          "enum": [
+            "line",
+            "bar"
+          ]
+        },
+        "max": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "source",
+        "chart",
+        "horizontal",
+        "x",
+        "series",
+        "unit",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "TableData": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "text",
+                  "number",
+                  "date"
+                ]
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "$ref": "#/$defs/Rows"
+        },
+        "total_rows": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "source",
+        "columns",
+        "rows",
+        "total_rows"
+      ],
+      "additionalProperties": false
+    },
+    "FiguresData": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "unit": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title",
+        "subtitle",
+        "source",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "Key": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "Weight": {
+      "type": "number",
+      "description": "How much of a Row or Column it takes, as CSS flex-grow; only on a direct child of one."
+    },
+    "Source": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "at"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "description": "Where the numbers came from, and when they were read (ISO time)."
+    },
+    "Rows": {
+      "type": "array",
+      "description": "One object per row, by the keys named in x, series, group, to or columns; a cell is a number, text or null.",
+      "items": {
+        "type": "object",
+        "additionalProperties": {
+          "type": [
+            "number",
+            "string",
+            "null"
+          ]
+        }
+      }
     },
     "Words": {
       "type": "object",
