@@ -30,7 +30,8 @@ export interface InstallOptions {
   /** The tag's address, from the dashboard: the agent's Install tab, On your site. */
   src: string;
   /** The inspector, for you while you build: says what it waits for and why.
-   *  On by itself on localhost. */
+   *  Allowed on localhost or where the tag has data-inspect; it opens on
+   *  inspect(), and again after a reload once it was open. */
   inspect?: boolean;
   /** Where the tag goes. document.head when left out. */
   into?: Element;
