@@ -111,21 +111,44 @@ export function takeAway(result: unknown): void {
 
 /** A copy of a definition whose functions always call the newest one, so a
  *  page can register once and still have each function see its latest state.
- *  Plain values (name, title, schema…) are taken as they are now. */
+ *  At any depth: a playbook step's `check` and `open`, a form's `get` and
+ *  `set`, are followed like `execute`. Plain values (name, title, schema…)
+ *  are taken as they are now. */
 export function following<T extends object>(newest: { current: T }): T {
-  const now = newest.current as Record<string, unknown>;
-  const out: Record<string, unknown> = {};
-  for (const key of Object.keys(now)) {
-    const value = now[key];
-    if (typeof value === "function") {
-      out[key] = function (this: unknown, ...args: unknown[]) {
-        const fn = (newest.current as Record<string, unknown>)[key];
-        if (typeof fn !== "function") throw new Error(`${key} is no longer there`);
-        return (fn as (...a: unknown[]) => unknown).apply(this, args);
-      };
-    } else {
-      out[key] = value;
-    }
+  return copy(newest.current, [], newest, new WeakSet()) as T;
+}
+
+/** Plain objects and arrays are walked; anything else (a node, a date, a
+ *  class) is a value. */
+function walked(value: unknown): value is Record<string, unknown> | unknown[] {
+  if (Array.isArray(value)) return true;
+  if (value === null || typeof value !== "object") return false;
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+function at(root: unknown, path: (string | number)[]): unknown {
+  let here: unknown = root;
+  for (const key of path) {
+    if (here === null || typeof here !== "object") return undefined;
+    here = (here as Record<string | number, unknown>)[key];
   }
-  return out as T;
+  return here;
+}
+
+function copy(value: unknown, path: (string | number)[], newest: { current: unknown }, seen: WeakSet<object>): unknown {
+  if (typeof value === "function") {
+    const name = path.join(".");
+    return function (this: unknown, ...args: unknown[]) {
+      const fn = at(newest.current, path);
+      if (typeof fn !== "function") throw new Error(`${name} is no longer there`);
+      return (fn as (...a: unknown[]) => unknown).apply(this, args);
+    };
+  }
+  if (!walked(value) || seen.has(value) || path.length > 8) return value;
+  seen.add(value);
+  if (Array.isArray(value)) return value.map((v, i) => copy(v, [...path, i], newest, seen));
+  const out: Record<string, unknown> = {};
+  for (const key of Object.keys(value)) out[key] = copy(value[key], [...path, key], newest, seen);
+  return out;
 }

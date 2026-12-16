@@ -62,7 +62,7 @@ your component's newest state; give `deps` when its name, title or schema should
 | `useRecords(kind, def, deps?)` | `records()` |
 | `usePlaybook(def, deps?)` | `playbook()` |
 | `useSettle(def, deps?)`, `useFiles(def, deps?)` | `settle()`, `files()` |
-| `usePanel(opts?)`, `useChat(def)` | `panel()`, `chat()` |
+| `usePanel(opts?, deps?)`, `useChat(def, deps?)` | `panel()`, `chat()` |
 | `useFacts(facts)` | `context()`: one per page, each call replaces the last |
 | `useLimits(def)` | `limits()`: it only gets tighter, so it is never undone |
 | `useOn(type, hear)` | `on()` |

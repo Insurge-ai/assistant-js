@@ -105,3 +105,27 @@ test("following: functions call the newest definition, values stay as given", as
   newest.current = { name: "find" };
   assert.throws(() => again.execute(), /no longer there/);
 });
+
+test("following: functions inside steps and forms follow the newest render too", () => {
+  // A React render's state, as a step's check and a form's field read it.
+  const render = (count: number) => ({
+    key: "setup",
+    steps: [{ key: "add", check: () => count >= 3, open: () => `open at ${count}` }],
+    form: { fields: { price: { get: () => count * 10, set: (v: number) => v + count } } },
+    at: new Date(0),
+  });
+  const newest: { current: any } = { current: render(1) };
+  const def: any = following(newest);
+  assert.equal(def.steps[0].check(), false);
+  newest.current = render(3);
+  assert.equal(def.steps[0].check(), true);
+  assert.equal(def.steps[0].open(), "open at 3");
+  assert.equal(def.form.fields.price.get(), 30);
+  assert.equal(def.form.fields.price.set(5), 8);
+  // Plain values stay as they were given; a date is a value, not walked.
+  assert.equal(def.steps[0].key, "add");
+  assert.ok(def.at instanceof Date);
+  // A step that went away says so by its place.
+  newest.current = { ...render(4), steps: [] };
+  assert.throws(() => def.steps[0].check(), /steps\.0\.check is no longer there/);
+});
