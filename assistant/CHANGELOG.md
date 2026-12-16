@@ -4,7 +4,8 @@
 
 - Built from `@insurge-ai/page-types` (the page API's types, the list reader and the card list,
   shared with the loader) instead of paths into the repo, with its own React for the hook tests.
-  Nothing changes for an app that installs it: the types are still inlined.
+  Nothing changes for an app that installs it: the types are still inlined. It now lives in its
+  own repository, Insurge-ai/kit, with `@insurge-ai/page-types` 0.1.0 from the registry.
 - `@insurge-ai/assistant/a2ui`: our cards in your own chat as A2UI 1.0. `useInsurgeCards()` gives
   the cards up now for `<A2uiSurface>`; our catalog's cards are drawn by default components,
   restyled with CSS variables, or by your own for any card you name (`own`). `insurgeCatalog()`

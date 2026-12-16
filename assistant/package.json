@@ -5,8 +5,8 @@
   "license": "UNLICENSED",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Insurge-ai/browser-control.git",
-    "directory": "packages/assistant"
+    "url": "git+https://github.com/Insurge-ai/kit.git",
+    "directory": "assistant"
   },
   "type": "module",
   "main": "./dist/index.js",
@@ -73,7 +73,7 @@
   "devDependencies": {
     "@a2ui/react": "0.17.1",
     "@a2ui/web_core": "0.18.0",
-    "@insurge-ai/page-types": "file:../page-types",
+    "@insurge-ai/page-types": "0.1.0",
     "@types/react": "18.3.23",
     "react": "19.1.0",
     "react-dom": "19.1.0",

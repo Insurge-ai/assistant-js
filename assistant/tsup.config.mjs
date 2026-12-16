@@ -9,8 +9,7 @@
 //   dist/lists.js               copied from @insurge-ai/page-types (the file
 //                               the meeting host serves) by scripts/copy-assets.mjs
 //
-// A .mjs so meeting_frontend's tsc, which reads packages' .ts files through
-// its symlinks, never sees it.
+// A .mjs so tsc never type-checks it.
 
 import { defineConfig } from "tsup";
 
