@@ -1,13 +1,13 @@
 // Build of @insurge-ai/assistant: `npm run build` → dist/.
 //
 //   dist/index.js, index.d.ts   the tag, its early-call queue, and every type
-//                               of the page API (packages/page-types inlined)
+//                               of the page API (@insurge-ai/page-types inlined)
 //   dist/react.js, react.d.ts   hooks; React stays an import (optional peer)
 //   dist/a2ui.js, a2ui.d.ts     our cards drawn with A2UI's React renderer
 //                               (@a2ui/react and @a2ui/web_core: optional peers)
 //   dist/a2ui-catalog.json      the catalog, as the server builds it
-//   dist/lists.js               copied from meeting_frontend/public/lists.js
-//                               by scripts/copy-assets.mjs, for a server
+//   dist/lists.js               copied from @insurge-ai/page-types (the file
+//                               the meeting host serves) by scripts/copy-assets.mjs
 //
 // A .mjs so meeting_frontend's tsc, which reads packages' .ts files through
 // its symlinks, never sees it.
@@ -20,7 +20,8 @@ export default defineConfig({
   target: "es2020",
   platform: "browser",
   tsconfig: "tsconfig.json",
-  dts: true,
+  // The page API's types are inlined, so a client installs this package alone.
+  dts: { resolve: [/^@insurge-ai\/page-types(\/|$)/] },
   sourcemap: true,
   splitting: false,
   treeshake: false,

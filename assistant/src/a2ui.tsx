@@ -24,7 +24,7 @@ import { basicCatalog } from "@a2ui/web_core/catalogs/basic/v1";
 import { takeAway } from "./index";
 import type { A2uiAction, A2uiMessage, A2uiTaken } from "./index";
 import { useAssistant } from "./react";
-import doc from "./a2ui-catalog.json";
+import doc from "@insurge-ai/page-types/a2ui-catalog.json";
 import {
   BOARD_STYLES,
   DefaultChart,
