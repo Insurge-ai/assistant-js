@@ -1,6 +1,6 @@
 {
   "name": "@insurge-ai/assistant",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The Insurge assistant in your own app: the tag, its types, React hooks, and the list reader.",
   "license": "UNLICENSED",
   "repository": {

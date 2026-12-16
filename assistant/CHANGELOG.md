@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 (internal test)
+
+- `form.saved`: for a form that stays on the screen after a save, a place that shows only then
+  or a function that reads your own data. Without it such a form was taken as turned away, and
+  the assistant said the save had not gone through.
+- Lists: a name and the same name with an s or es on the end are asked about as one thing.
+
 ## 0.1.2 (internal test)
 
 - Lists: `draft()` takes its columns from `find()`'s rows, so `name` and `fields` no longer
