@@ -10,10 +10,10 @@
 //
 // Nothing here talks to us: it only adds the tag.
 
-import type { InsurgeDemo } from "../../page-types/insurge-demo";
+import type { InsurgeDemo } from "@insurge-ai/page-types/insurge-demo";
 
-export type * from "../../page-types/insurge-demo";
-export type { Lists, Grid } from "../../page-types/insurge-lists";
+export type * from "@insurge-ai/page-types/insurge-demo";
+export type { Lists, Grid } from "@insurge-ai/page-types/insurge-lists";
 
 /** Every call that may be made before the tag has loaded. The tag takes the
  *  queue over when it arrives and keeps the same object, so hold on to it. */

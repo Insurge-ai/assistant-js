@@ -15,7 +15,6 @@ from playwright.async_api import async_playwright
 
 HERE = Path(__file__).resolve().parent
 PKG = HERE.parent
-MF = PKG.parent.parent / "meeting_frontend" / "node_modules"
 
 
 def bundle() -> str:
@@ -24,7 +23,7 @@ def bundle() -> str:
         [str(PKG / "node_modules" / ".bin" / "esbuild"), str(HERE / "hooks-page.tsx"), "--bundle",
          "--format=iife", "--jsx=automatic", f"--outfile={out}", "--define:process.env.NODE_ENV=\"development\"",
          "--log-level=warning"],
-        check=True, env={"NODE_PATH": str(MF), "PATH": "/usr/bin:/bin"},
+        check=True, env={"NODE_PATH": str(PKG / "node_modules"), "PATH": "/usr/bin:/bin"},
     )
     return out.read_text()
 
