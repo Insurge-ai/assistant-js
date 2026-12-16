@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2 (internal test)
+
+- Lists: `draft()` takes its columns from `find()`'s rows, so `name` and `fields` no longer
+  narrow them in TypeScript (`fields: { price: … }` was an error).
+- `settle()` takes `columns` at the top, so `{ table: "#review", ...draft }` heads the table with
+  the draft's columns and shows each row's other values.
+- The guide: the Install tab's name, the rule for `event()` names, and `to`/`from` shown on a field
+  that isn't a record.
+
 ## 0.1.1 (internal test)
 
 - React: functions anywhere in a definition now see the component's newest state, not only those

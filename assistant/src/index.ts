@@ -27,7 +27,7 @@ type Queued = [string, IArguments | unknown[], (value: unknown) => void];
 interface Early { _q?: Queued[] }
 
 export interface InstallOptions {
-  /** The tag's address, from the dashboard: the agent, Sharing, On your site. */
+  /** The tag's address, from the dashboard: the agent's Install tab, On your site. */
   src: string;
   /** The inspector, for you while you build: says what it waits for and why.
    *  On by itself on localhost. */

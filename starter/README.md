@@ -9,7 +9,7 @@ python3 -m http.server 4120      # in this folder, then open http://localhost:41
 ```
 
 Or `npx serve -l 4120`. Your test workspace has to list `http://localhost:4120` as a site
-(the agent, Sharing, On your site), or the tag does nothing here.
+(the agent's Install tab, On your site), or the tag does nothing here.
 
 ## What the app gives you
 
