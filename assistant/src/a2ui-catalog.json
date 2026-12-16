@@ -1,0 +1,571 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://insurgeai.com/a2ui/assistant/v1/catalog.json",
+  "catalogId": "https://insurgeai.com/a2ui/assistant/v1/catalog.json",
+  "protocolVersion": "1.0",
+  "title": "Insurge assistant cards",
+  "description": "The cards of the Insurge in-app assistant, for a page that draws them with components of its own.",
+  "instructions": "Cards of the Insurge assistant, drawn by the page it works in. They are built\nby the assistant's server from its own cards and are not written by a model.\n\nEach component's data is at /card in its surface's data model, in the shape\nnamed in its description ($defs). Writable values (OpenQuestion's /values,\nJobCard's /want, Choices' /picked) are set by the page's component before it\ndispatches the action that reads them. /words holds the card's labels in the\nperson's language, for a component that has none of its own.\n\nA save is never said yes to here. SaveCard's `review` only brings the\nassistant's own card forward, where the save's button is; draw SaveCard as a\nsummary of what will be saved and, after the yes, of how it went.\n",
+  "components": {
+    "SaveCard": {
+      "type": "object",
+      "description": "A save that waits on the person's yes in the assistant, or has had it. card is a SaveCardData. The yes is not here: review brings the assistant's card forward. stop stops a save that is running.",
+      "properties": {
+        "component": {
+          "const": "SaveCard"
+        },
+        "card": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A SaveCardData, bound to /card."
+        },
+        "review": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Bring the assistant's card, with its button, forward."
+        },
+        "stop": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Stop a save that is running."
+        },
+        "words": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Its labels in the person's language (a Words), bound to /words."
+        }
+      },
+      "required": [
+        "component",
+        "card",
+        "review"
+      ]
+    },
+    "OpenQuestion": {
+      "type": "object",
+      "description": "One of the app's open questions, answered in the app's draft: nothing is saved by it. card is an OpenQuestionData; write each field's value to values[field.key], then dispatch answer. answerAll takes every suggestion of the list (card.all of them).",
+      "properties": {
+        "component": {
+          "const": "OpenQuestion"
+        },
+        "card": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "An OpenQuestionData, bound to /card."
+        },
+        "values": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Field key to value, bound to /values; the page writes it."
+        },
+        "answer": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Put the values in."
+        },
+        "answerAll": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Take all as suggested."
+        },
+        "words": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Its labels in the person's language (a Words), bound to /words."
+        }
+      },
+      "required": [
+        "component",
+        "card",
+        "values",
+        "answer"
+      ]
+    },
+    "JobCard": {
+      "type": "object",
+      "description": "A job's checklist. card is a JobCardData. To change how it is done, write one of card.modes to want, then dispatch mode. checkStep: the person did the current step themselves. stop: stop the job.",
+      "properties": {
+        "component": {
+          "const": "JobCard"
+        },
+        "card": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A JobCardData, bound to /card."
+        },
+        "want": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The way they picked, bound to /want; the page writes it."
+        },
+        "mode": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Change the way."
+        },
+        "checkStep": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "They did this step."
+        },
+        "stop": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Stop the job."
+        },
+        "words": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "Its labels in the person's language (a Words), bound to /words."
+        }
+      },
+      "required": [
+        "component",
+        "card",
+        "want",
+        "mode",
+        "stop"
+      ]
+    },
+    "Choices": {
+      "type": "object",
+      "description": "What the person can press now. card is a ChoicesData: write the pressed item's id to picked, then dispatch choose. card.say is the question they answer, which the page's chat may already show as a line.",
+      "properties": {
+        "component": {
+          "const": "Choices"
+        },
+        "card": {
+          "$ref": "common_types.json#/$defs/DynamicValue",
+          "description": "A ChoicesData, bound to /card."
+        },
+        "picked": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The pressed item's id, bound to /picked; the page writes it."
+        },
+        "choose": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "They pressed it."
+        }
+      },
+      "required": [
+        "component",
+        "card",
+        "picked",
+        "choose"
+      ]
+    }
+  },
+  "functions": {},
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/SaveCard"
+        },
+        {
+          "$ref": "#/components/OpenQuestion"
+        },
+        {
+          "$ref": "#/components/JobCard"
+        },
+        {
+          "$ref": "#/components/Choices"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "not": {}
+    },
+    "SaveCardData": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "button": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "action",
+            "press",
+            "fill"
+          ]
+        },
+        "state": {
+          "enum": [
+            "open",
+            "approved",
+            "running",
+            "done",
+            "failed",
+            "stopped",
+            "unknown"
+          ]
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "before": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "after": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "before",
+              "after"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "own": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "stopping": {
+          "type": "boolean"
+        },
+        "progress": {
+          "type": "object",
+          "properties": {
+            "done": {
+              "type": "number"
+            },
+            "of": {
+              "type": "number"
+            },
+            "now": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "table": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cells": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "v": {
+                          "type": "string"
+                        },
+                        "was": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "v",
+                        "was"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "state": {
+                    "enum": [
+                      "",
+                      "running",
+                      "done",
+                      "failed",
+                      "unknown"
+                    ]
+                  },
+                  "error": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "cells",
+                  "state",
+                  "error"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "keep": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            }
+          },
+          "required": [
+            "columns",
+            "rows",
+            "keep"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subject",
+        "kind",
+        "state",
+        "button",
+        "note",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    "OpenQuestionData": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "left": {
+          "type": "integer"
+        },
+        "item": {
+          "type": "string"
+        },
+        "why": {
+          "type": "string"
+        },
+        "own": {
+          "type": "string"
+        },
+        "all": {
+          "type": "integer"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "text",
+                  "number"
+                ]
+              },
+              "suggested": {
+                "type": "string"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "other": {
+                "type": "boolean"
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "label"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "label",
+              "type",
+              "suggested",
+              "unit",
+              "other",
+              "choices"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "key",
+        "id",
+        "title",
+        "left",
+        "item",
+        "why",
+        "own",
+        "all",
+        "fields"
+      ],
+      "additionalProperties": false
+    },
+    "JobCardData": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "do_it",
+            "with_me",
+            "suggest"
+          ]
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "do_it",
+              "with_me",
+              "suggest"
+            ]
+          }
+        },
+        "at": {
+          "type": "integer"
+        },
+        "ended": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "",
+                  "done",
+                  "skipped"
+                ]
+              },
+              "came_to": {
+                "type": "string"
+              },
+              "waiting": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "title",
+              "state",
+              "came_to"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "key",
+        "title",
+        "mode",
+        "modes",
+        "at",
+        "ended",
+        "steps"
+      ],
+      "additionalProperties": false
+    },
+    "ChoicesData": {
+      "type": "object",
+      "properties": {
+        "say": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "primary": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "label",
+              "primary"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "say",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "Words": {
+      "type": "object",
+      "description": "A card's labels in the person's language, by key; a place like {n} is filled from the card.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  }
+}

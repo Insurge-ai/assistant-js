@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- `@insurge-ai/assistant/a2ui`: our cards in your own chat as A2UI 1.0. `useInsurgeCards()` gives
+  the cards up now for `<A2uiSurface>`; our catalog's cards are drawn by default components,
+  restyled with CSS variables, or by your own for any card you name (`own`). `insurgeCatalog()`
+  for a renderer set up by hand; the catalog as `a2ui/catalog.json`. `@a2ui/react` and
+  `@a2ui/web_core` are optional peers.
+- `chat({ a2ui: "insurge" | "basic" })`, `on("a2ui")` and `a2ui()` in the types, and `a2ui` among
+  the calls that may be made before the tag has loaded.
+
 ## 0.1.3 (internal test)
 
 - `form.saved`: for a form that stays on the screen after a save, a place that shows only then

@@ -20,7 +20,7 @@ export type { Lists, Grid } from "../../page-types/insurge-lists";
 export const EARLY_CALLS = [
   "open", "close", "start", "identify", "ask", "context", "event", "dataAuth", "reset", "on",
   "action", "records", "playbook", "panel", "chat", "settle", "files", "lists", "limits",
-  "words", "refresh", "inspect", "showMe",
+  "words", "refresh", "inspect", "showMe", "a2ui",
 ] as const;
 
 type Queued = [string, IArguments | unknown[], (value: unknown) => void];

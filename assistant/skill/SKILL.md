@@ -28,6 +28,11 @@ and takes it away on unmount, so put a screen's actions in that screen's compone
 a definition always see the newest render's state; pass `deps` only when a name, title or schema
 changes.
 
+A chat of the app's own that draws A2UI: `useChat({ ..., a2ui: "insurge" })` and
+`useInsurgeCards()` from `@insurge-ai/assistant/a2ui` (guide §11). Draw our catalog's cards with
+its defaults, restyled with `--a2ui-*` variables, or name the app's own components in `own`.
+Never draw a yes for a save there: that card stays ours.
+
 Without the package: the tag, plus the early-call snippet from guide §1 in front of it. Single-page
 app: register once after sign-in. Separate pages: on every page. On sign-out: `reset()`.
 

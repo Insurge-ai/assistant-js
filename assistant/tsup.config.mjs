@@ -3,6 +3,9 @@
 //   dist/index.js, index.d.ts   the tag, its early-call queue, and every type
 //                               of the page API (packages/page-types inlined)
 //   dist/react.js, react.d.ts   hooks; React stays an import (optional peer)
+//   dist/a2ui.js, a2ui.d.ts     our cards drawn with A2UI's React renderer
+//                               (@a2ui/react and @a2ui/web_core: optional peers)
+//   dist/a2ui-catalog.json      the catalog, as the server builds it
 //   dist/lists.js               copied from meeting_frontend/public/lists.js
 //                               by scripts/copy-assets.mjs, for a server
 //
@@ -12,7 +15,7 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: { index: "src/index.ts", react: "src/react.tsx" },
+  entry: { index: "src/index.ts", react: "src/react.tsx", a2ui: "src/a2ui.tsx" },
   format: ["esm"],
   target: "es2020",
   platform: "browser",
@@ -21,6 +24,7 @@ export default defineConfig({
   sourcemap: true,
   splitting: false,
   treeshake: false,
-  external: ["react", "react-dom", "react/jsx-runtime", "./index", "./index.js"],
+  // ./react stays an import of a2ui.js, or its context would be a second one.
+  external: ["react", "react-dom", "react/jsx-runtime", /^@a2ui\//, "./index", "./index.js", "./react", "./react.js"],
   banner: { js: '"use client";' },
 });

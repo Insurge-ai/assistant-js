@@ -68,6 +68,43 @@ your component's newest state; give `deps` when its name, title or schema should
 | `useOn(type, hear)` | `on()` |
 | `useAssistant()` | the object, for `ask()`, `start()`, `showMe()`, `open()` |
 
+## Our cards in your chat (A2UI)
+
+If your chat draws [A2UI](https://a2ui.org) 1.0 with its React renderer, it can draw our cards
+(the job's checklist, a question, the choices, a save's summary) among its own messages. Install
+the renderer beside this package: `npm i @a2ui/react @a2ui/web_core`.
+
+```tsx
+import { useChat } from "@insurge-ai/assistant/react";
+import { A2uiSurface, useInsurgeCards } from "@insurge-ai/assistant/a2ui";
+
+function Conversation({ messages }) {
+  useChat({ place: () => partSlot.current, composer: true, a2ui: "insurge" });
+  const cards = useInsurgeCards({ onWrong: (why) => addLine(why) });   // an answer that doesn't fit
+  return <>{messages}{cards.map((s) => <A2uiSurface key={s.id} surface={s} />)}</>;
+}
+```
+
+`"insurge"` sends our own catalog, drawn here by default components; `"basic"` sends A2UI's basic
+components, which any A2UI renderer draws. Either way a save's yes stays in our part (the place
+`place()` gives): your copy of a save only brings ours forward.
+
+**In your design.** The default components follow the `--a2ui-*` variables (colours, border,
+radius), the same ones A2UI's basic components use, or `--insurge-card-ink`, `-soft`,
+`-background`, `-line`, `-accent`, `-on-accent` and `-radius` for our cards alone. To draw a card
+with a component of your own, name it:
+
+```tsx
+useInsurgeCards({ own: { JobCard: MyChecklist, Choices: MyQuickReplies } });
+
+function MyChecklist({ card, words, mode, checkStep, stop }: JobCardProps) { … }
+```
+
+Each gets the card's data (`SaveCardData`, `OpenQuestionData`, `JobCardData`, `ChoicesData`), its
+labels in the person's language (`words`, with `say(words, key, fill)` to fill a label's
+places), and plain functions for what can be pressed. The catalog itself is
+`@insurge-ai/assistant/a2ui/catalog.json`, for a renderer of another kind.
+
 ## A list on your server
 
 ```ts
