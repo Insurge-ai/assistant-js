@@ -390,10 +390,12 @@ export const DefaultChart: FC<ChartProps> = ({ block, words }) => {
 
 // A view lays our parts out with A2UI's own Row and Card (web_core's
 // a2ui-basic-row and .a2ui-card): a row of them wraps in a narrow chat, and
-// a part inside a card does without a frame of its own.
+// a part inside a card does without a frame of its own. A part's weight
+// comes as an inline flex of basis 0%, hence the !important on the basis
+// alone: the weight still shares out the width left over.
 export const BOARD_STYLES = `
 .ins-board{margin:0;min-width:0}.ins-board figcaption{display:grid;gap:2px}
-a2ui-basic-row:has(.ins-board){flex-wrap:wrap;gap:12px}a2ui-basic-row:has(.ins-board)>*{flex:1 1 220px;min-width:0}
+a2ui-basic-row:has(.ins-board){flex-wrap:wrap;gap:12px}a2ui-basic-row:has(.ins-board)>*{flex-grow:1;flex-basis:220px!important;min-width:0}
 .a2ui-card .ins-board{padding:0;border:0;background:none;box-shadow:none}
 .ins-svg{width:100%;height:auto;display:block;overflow:visible}
 .ins-axis line{stroke:var(--_line);stroke-width:1}.ins-axis text{fill:var(--_soft);font-size:10px}.ins-value{fill:var(--_ink);font-size:10px;font-weight:600}
