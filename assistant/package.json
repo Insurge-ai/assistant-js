@@ -1,0 +1,63 @@
+{
+  "name": "@insurge-ai/assistant",
+  "version": "0.1.0",
+  "description": "The Insurge assistant in your own app: the tag, its types, React hooks, and the list reader.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Insurge-ai/browser-control.git",
+    "directory": "packages/assistant"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js",
+      "default": "./dist/react.js"
+    },
+    "./lists": {
+      "types": "./dist/insurge-lists.d.ts",
+      "default": "./dist/lists.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skill",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "./dist/lists.js"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsup && node scripts/copy-assets.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --experimental-transform-types --no-warnings --test 'src/__tests__/*.test.ts'",
+    "test:browser": "npm run build && python3.13 scripts/hooks_in_browser.py",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "tsup": "8.5.1",
+    "typescript": "5.8.3"
+  }
+}

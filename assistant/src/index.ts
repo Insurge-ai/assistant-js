@@ -1,0 +1,131 @@
+// @insurge-ai/assistant: the assistant in your own app, from npm.
+//
+// The script tag your Insurge dashboard gives you does the work; this package
+// puts that tag on the page for you, keeps the calls made before it has
+// loaded, and brings the types. The guide is README.md beside this file.
+//
+//   import { install } from "@insurge-ai/assistant";
+//   const assistant = install({ src: "https://MEETING-HOST/embed/YOUR-CODE.js" });
+//   assistant.context({ role: "Front desk" });       // fine before the tag has loaded
+//
+// Nothing here talks to us: it only adds the tag.
+
+import type { InsurgeDemo } from "../../page-types/insurge-demo";
+
+export type * from "../../page-types/insurge-demo";
+export type { Lists, Grid } from "../../page-types/insurge-lists";
+
+/** Every call that may be made before the tag has loaded. The tag takes the
+ *  queue over when it arrives and keeps the same object, so hold on to it. */
+export const EARLY_CALLS = [
+  "open", "close", "start", "identify", "ask", "context", "event", "dataAuth", "reset", "on",
+  "action", "records", "playbook", "panel", "chat", "settle", "files", "lists", "limits",
+  "words", "refresh", "inspect", "showMe",
+] as const;
+
+type Queued = [string, IArguments | unknown[], (value: unknown) => void];
+interface Early { _q?: Queued[] }
+
+export interface InstallOptions {
+  /** The tag's address, from the dashboard: the agent, Sharing, On your site. */
+  src: string;
+  /** The inspector, for you while you build: says what it waits for and why.
+   *  On by itself on localhost. */
+  inspect?: boolean;
+  /** Where the tag goes. document.head when left out. */
+  into?: Element;
+}
+
+const TAG_MARK = "data-insurge-assistant";
+
+/** The object the page talks to: the real one once the tag has loaded, a
+ *  queue that becomes it until then. Safe to call more than once. */
+export function assistant(w: Window & { InsurgeDemo?: InsurgeDemo } = window): InsurgeDemo {
+  if (w.InsurgeDemo) return w.InsurgeDemo;
+  const early: Record<string, unknown> & Early = { _q: [] };
+  for (const name of EARLY_CALLS) {
+    early[name] = function (this: unknown) {
+      const args = arguments;
+      return new Promise((done) => early._q!.push([name, args, done]));
+    };
+  }
+  w.InsurgeDemo = early as unknown as InsurgeDemo;
+  return w.InsurgeDemo;
+}
+
+/** Puts the tag on the page once, and gives back the object to call. A second
+ *  call with the same address does nothing more; another address is refused,
+ *  because one page has one assistant. */
+export function install(opts: InstallOptions, w: Window & typeof globalThis = window): InsurgeDemo {
+  if (!opts || typeof opts.src !== "string" || !/^https?:\/\//.test(opts.src)) {
+    throw new Error("install({ src }) needs the tag's address from your Insurge dashboard");
+  }
+  const found = w.document.querySelector<HTMLScriptElement>(`script[${TAG_MARK}]`);
+  if (found) {
+    if (found.getAttribute("src") !== opts.src) {
+      throw new Error("The assistant is already on this page with another address: " + found.getAttribute("src"));
+    }
+    return assistant(w);
+  }
+  const object = assistant(w);
+  const tag = w.document.createElement("script");
+  tag.src = opts.src;
+  tag.async = true;
+  tag.setAttribute(TAG_MARK, "");
+  if (opts.inspect) tag.setAttribute("data-inspect", "");
+  (opts.into ?? w.document.head).appendChild(tag);
+  return object;
+}
+
+/** Settles to true once the tag has loaded and taken over the early calls.
+ *  With no tag on the page, one that failed to load, or one switched off in
+ *  the dashboard (it says why in the console), it waits until `timeoutMs`
+ *  (20 s) and settles to false. The tag keeps the queue's array when it takes
+ *  over, so the array is no sign: the tag's own flag is. */
+export function ready(timeoutMs = 20000, w: Window & typeof globalThis = window): Promise<boolean> {
+  const loaded = () => (w as { __insurgeDemoLoaded?: boolean }).__insurgeDemoLoaded === true;
+  if (loaded()) return Promise.resolve(true);
+  return new Promise((done) => {
+    const started = Date.now();
+    const look = () => {
+      if (loaded()) return done(true);
+      if (Date.now() - started >= timeoutMs) return done(false);
+      w.setTimeout(look, 100);
+    };
+    look();
+  });
+}
+
+/** Undoes what a call gave back: a take-away function, or (before the tag
+ *  had loaded) a promise of one. Anything else is left alone. */
+export function takeAway(result: unknown): void {
+  if (typeof result === "function") {
+    (result as () => void)();
+  } else if (result && typeof (result as Promise<unknown>).then === "function") {
+    (result as Promise<unknown>).then(
+      (later) => { if (typeof later === "function") (later as () => void)(); },
+      () => {},
+    );
+  }
+}
+
+/** A copy of a definition whose functions always call the newest one, so a
+ *  page can register once and still have each function see its latest state.
+ *  Plain values (name, title, schema…) are taken as they are now. */
+export function following<T extends object>(newest: { current: T }): T {
+  const now = newest.current as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const key of Object.keys(now)) {
+    const value = now[key];
+    if (typeof value === "function") {
+      out[key] = function (this: unknown, ...args: unknown[]) {
+        const fn = (newest.current as Record<string, unknown>)[key];
+        if (typeof fn !== "function") throw new Error(`${key} is no longer there`);
+        return (fn as (...a: unknown[]) => unknown).apply(this, args);
+      };
+    } else {
+      out[key] = value;
+    }
+  }
+  return out as T;
+}

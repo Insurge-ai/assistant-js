@@ -1,0 +1,23 @@
+{
+  // Type-checks on its own. React is an optional peer, never installed here:
+  // its types come from meeting_frontend's installs, like agent-react.
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "skipLibCheck": true,
+    "types": [],
+    "paths": {
+      "react": ["../../meeting_frontend/node_modules/@types/react"],
+      "react/jsx-runtime": ["../../meeting_frontend/node_modules/@types/react/jsx-runtime"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "../page-types/*.d.ts"],
+  "exclude": ["src/**/__tests__/**"]
+}
