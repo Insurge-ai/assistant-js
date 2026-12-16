@@ -1,7 +1,8 @@
 // The lab's own app: five screens, saved in this browser only.
 (function () {
   var store = {
-    get: function (k, d) { try { return JSON.parse(localStorage.getItem("citylab:" + k)) || d; } catch (_) { return d; } },
+    // A copy of the sample data, so a save never changes the sample itself (labReset() brings it back).
+    get: function (k, d) { var copy = d === undefined ? d : JSON.parse(JSON.stringify(d)); try { return JSON.parse(localStorage.getItem("citylab:" + k)) || copy; } catch (_) { return copy; } },
     set: function (k, v) { try { localStorage.setItem("citylab:" + k, JSON.stringify(v)); } catch (_) {} }
   };
   var TESTS = [
@@ -133,7 +134,7 @@
   window.addEventListener("hashchange", route);
   if (!location.hash) history.replaceState(null, "", "#" + role.home);
   route();
-  // What their own code may do here, for actions.js. Each save takes a moment
+  // What your own code may do here, for the assistant's actions. Each save takes a moment
   // and can be refused, the way a server's would.
   function saved(key, value, page, text, need) {
     // The server's own check: a role without the right is turned away, whoever asks.

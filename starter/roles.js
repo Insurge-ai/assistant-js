@@ -1,6 +1,6 @@
 // Who is signed in: the lab's own roles, the way its server would decide them.
 // Each role opens only its part of the menu and may do only some things. This
-// is the lab's code and knows nothing of Insurge: facts.js tells the assistant.
+// is the lab's code and knows nothing of Insurge: telling the assistant is yours to add.
 // Switching is a sign-out and a sign-in. A test can start as one with ?as=desk.
 (function () {
   var MENU = {
