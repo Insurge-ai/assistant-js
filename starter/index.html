@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Lab</title>
+<!-- City Lab, bare: the lab's own app, with nothing of Insurge in it. -->
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <b>City Lab</b>
+  <input type="search" aria-label="Search by phone number, name or patient ID" placeholder="Search by phone number, name or patient ID">
+  <span id="askOpen"></span>
+</header>
+<nav aria-label="Main menu">
+  <a href="#/home">New Registration</a>
+  <a href="#/patients">Patient List</a>
+  <a href="#/tests">Test Master</a>
+  <a href="#/doctors">Doctors</a>
+  <a href="#/lab">Lab Details</a>
+</nav>
+<main id="main"></main>
+<script src="roles.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
