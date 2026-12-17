@@ -62,9 +62,9 @@
     "access": "public"
   },
   "peerDependencies": {
-    "react": ">=18",
     "@a2ui/react": "^0.17.1",
-    "@a2ui/web_core": "^0.18.0"
+    "@a2ui/web_core": "^0.18.0",
+    "react": ">=18"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -87,7 +87,7 @@
   "devDependencies": {
     "@a2ui/react": "0.17.1",
     "@a2ui/web_core": "0.18.0",
-    "@insurge-ai/page-types": "0.1.0",
+    "@insurge-ai/page-types": "0.1.1",
     "@types/react": "18.3.23",
     "react": "19.1.0",
     "react-dom": "19.1.0",
