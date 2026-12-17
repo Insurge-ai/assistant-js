@@ -2,6 +2,15 @@
 
 Rules for this repo that the code does not say. The README has the layout and commands.
 
+- This repository and both packages are public. No client names, internal hosts, people, keys or
+  test-workspace details in code, comments, commits, issues or the changelog.
+- The server side (the guide agent, the loader and widget, the A2UI translator, the dashboard)
+  lives in `Insurge-ai/browser-control`, which is private, with the rigs that run it whole. To try a
+  change against our stack, run City Lab from there (`testbed/lab/run.sh`); its A2UI chat builds
+  from this checkout's `assistant/`.
+- `starter/` is written by browser-control's `testbed/lab/make-starter.py` (README and LICENSE
+  included), and it removes any file it did not write: change the starter there, not here.
+
 - Nothing here points into `browser-control` by path. What both need comes from
   `@insurge-ai/page-types` at a pinned version; to change a page type, the list reader or the card
   list, change `packages/page-types` in browser-control, publish a new version there, then move the
@@ -12,4 +21,5 @@ Rules for this repo that the code does not say. The README has the layout and co
 - Write for the client: the package README and `skill/` are what a client's developer (or their
   coding agent) reads. Plain words, no internal names.
 - Changes reach `main` through pull requests. A release is a version bump, `npm publish` from
-  `assistant/`, and an `assistant-vX.Y.Z` tag.
+  `assistant/` (public npm), and an `assistant-vX.Y.Z` tag. A version on npm stays: after 72 hours
+  it can only be deprecated, never taken back.
