@@ -1,4 +1,4 @@
-# Insurge assistant kit
+# Insurge assistant for JavaScript
 
 Put the Insurge assistant inside your own web app. It sees the page your person is on, answers,
 points at things, and does tasks for them through your app's own screens and functions, always

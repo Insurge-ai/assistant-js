@@ -5,12 +5,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Insurge-ai/kit.git",
+    "url": "git+https://github.com/Insurge-ai/assistant-js.git",
     "directory": "assistant"
   },
   "homepage": "https://docs.insurgeai.com/docs/developers/assistant",
   "bugs": {
-    "url": "https://github.com/Insurge-ai/kit/issues"
+    "url": "https://github.com/Insurge-ai/assistant-js/issues"
   },
   "keywords": [
     "insurge",
