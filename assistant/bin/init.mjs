@@ -190,9 +190,11 @@ export function besideComponent(text) {
   const { index, 0: tag } = found[0];
   const before = text.slice(0, index).trimEnd();
   const both = `${tag}\n      <InsurgeAssistant />`;
-  // After a tag it is one of several already; after "return (" it is the only one.
+  // After a tag it is one of several already; after "return" or "=>" it is the only one.
   const among = before.endsWith(">") && !before.endsWith("=>");
-  return text.slice(0, index) + (among ? both : `<>\n      ${both}\n    </>`) + text.slice(index + tag.length);
+  const alone = `<>\n      ${both}\n    </>`;
+  const whole = among ? both : before.endsWith("(") ? alone : `(\n    ${alone}\n  )`;
+  return text.slice(0, index) + whole + text.slice(index + tag.length);
 }
 
 const newPagesApp = (ts, from) => `${ts ? 'import type { AppProps } from "next/app";\n' : ""}import { InsurgeAssistant } from "${from}";
@@ -393,11 +395,12 @@ export async function init(args, { verify, ask = fetch, log = console.log, warn 
   const soon = src ?? box?.src ?? "https://…";
   const planned = app.fresh ? { changes: [], byHand: [] } : await changesFor(app, soon);
   const manager = app.fresh ? "npm" : managerOf(dir);
+  const wide = Math.max(...planned.changes.map((c) => c.path.length), 0) + 2;
   const steps = [
     ...(!src ? [["assistant", box ? `the sandbox you have, until ${day(box.expires_at)}` : `a sandbox from ${new URL(opts.server).host}: no sign-up, http://localhost only, 7 days. It is told your app's name, "${name}"`]] : []),
     ...(app.fresh ? [["create", `${opts.new}/, a small orders app with the assistant in it`]] : []),
     ...(app.fresh || !app.installed ? [["install", app.fresh ? "its packages, with npm" : `${PACKAGE}, with ${manager}`]] : []),
-    ...planned.changes.map((c) => [c.was === null ? "create" : "change", `${c.path.padEnd(30)} ${c.why}`]),
+    ...planned.changes.map((c) => [c.was === null ? "create" : "change", `${c.path.padEnd(wide)}${c.why}`]),
   ];
   log(`${app.fresh ? "A new app" : `${app.kind === "an HTML page" ? "An HTML page" : `A ${app.kind} app`}, "${name}"`}. This will:\n\n${steps.map(([what, how]) => `  ${what.padEnd(10)} ${how}`).join("\n") || "  change nothing: it is all in place"}\n`);
   if (opts["dry-run"]) return log("Nothing was changed (--dry-run)."), 0;

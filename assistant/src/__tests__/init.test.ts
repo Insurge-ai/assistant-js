@@ -84,7 +84,7 @@ test("our import goes after the last one, in the file's own style", () => {
 
 test("in a pages/_app, beside the one Component it draws", () => {
   const alone = besideComponent("return <Component {...pageProps} />;");
-  assert.match(alone, /return <>\s*<Component \{\.\.\.pageProps\} \/>\s*<InsurgeAssistant \/>\s*<\/>;/);
+  assert.match(alone, /return \(\s*<>\s*<Component \{\.\.\.pageProps\} \/>\s*<InsurgeAssistant \/>\s*<\/>\s*\);/);
   const among = besideComponent("return (<Store>\n<Component {...pageProps} />\n</Store>)");
   assert.ok(among.includes("<InsurgeAssistant />") && !among.includes("<>"));
   assert.equal(besideComponent("return getLayout(page)"), null);
