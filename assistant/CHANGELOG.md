@@ -19,6 +19,7 @@ Errors that say what to change.
   gives `"loading"`, `"ready"` or `"off"`. A tag whose file never loads now says so in the console.
 - On localhost the small test mark turns red when something is wrong. Press it for the inspector.
 - `close()` now also shuts a `panel()` that floats at the side.
+- Rupee amounts in our cards are grouped the Indian way: ₹15,30,118.
 - Types: `identify()` needs an `email` (without one nothing was kept), and knows `company` and
   `role`; `Ending.reason` and `A2uiTaken.why` list the words we use; new `Limits`, `Person`,
   `Problem` and `CheckReport`.

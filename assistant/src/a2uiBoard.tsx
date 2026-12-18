@@ -71,19 +71,19 @@ export interface FiguresProps { block: FiguresData; words: Words }
 
 const BEFORE = new Set(["₹", "$", "€", "£", "¥"]);
 
-/** A value as the board writes it: 1,240 · ₹1,240 · 78% · 12 beds; short: 1.2K. */
+/** A value as the board writes it: 1,240 · ₹15,30,118 · 78% · 12 beds; short: 1.2K. */
 export function formatValue(v: Cell | undefined, unit?: string | null, short = false): string {
   if (v === null || v === undefined || v === "") return "";
   if (typeof v !== "number") return String(v);
   let s: string;
-  const a = Math.abs(v);
+  const a = Math.abs(v), u = (unit || "").trim();
   if (short && a >= 1000) {
     const [d, k] = a >= 1e9 ? [1e9, "B"] : a >= 1e6 ? [1e6, "M"] : [1e3, "K"];
     s = (v / d).toFixed(a / d >= 10 ? 0 : 1).replace(/\.0$/, "") + k;
   } else {
-    s = v.toLocaleString("en", { maximumFractionDigits: 2 });
+    // Rupees are written in lakhs and crores.
+    s = v.toLocaleString(u === "₹" ? "en-IN" : "en", { maximumFractionDigits: 2 });
   }
-  const u = (unit || "").trim();
   if (!u) return s;
   if (BEFORE.has(u)) return u + s;
   return u === "%" ? `${s}%` : `${s} ${u}`;
