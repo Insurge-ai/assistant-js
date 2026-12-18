@@ -5,6 +5,9 @@ something raises the middle number and says so here.
 
 ## Unreleased
 
+- The types work on TypeScript's `nodenext` setting with library checks on. Before, they gave two
+  errors there (TS2834 and TS2835).
+
 ## 0.3.0 (2026-12-18)
 
 Errors that say what to change.
