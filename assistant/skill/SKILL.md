@@ -23,7 +23,7 @@ const assistant = install({ src: "https://demo.insurgeai.com/embed/YOUR_CODE.js"
 
 React: wrap the app in `<AssistantProvider src="…">` and use the hooks from
 `@insurge-ai/assistant/react` (`useAction`, `useRecords`, `usePlaybook`, `useSettle`, `useFiles`,
-`usePanel`, `useChat`, `useFacts`, `useLimits`, `useOn`, `useAssistant`). Each registers on mount
+`usePanel`, `useChat`, `useFacts`, `useLimits`, `useOn`, `useReady`, `useAssistant`). Each registers on mount
 and takes it away on unmount, so put a screen's actions in that screen's component. Functions in
 a definition always see the newest render's state; pass `deps` only when a name, title or schema
 changes.
@@ -95,7 +95,10 @@ useAction({
 
 ## Check it
 
-- In the browser console: `InsurgeDemo.inspect()` says what it waits for, where it asked and why,
+- Will the tag work on a site: `npx @insurge-ai/assistant verify <tag address> --origin <site>`.
+- In the browser console: `await InsurgeDemo.check()` lists what is wrong with the install and what
+  puts it right. Run it first when nothing shows, and after adding an action.
+- Then `InsurgeDemo.inspect()` says what it waits for, where it asked and why,
   and which of each action's fields are found on the screen now. When it asked in the chat and the
   app's form was expected, it names the place that wasn't found.
 - Without a browser: call `preview`, then `execute` with an id, then the same id again, and compare

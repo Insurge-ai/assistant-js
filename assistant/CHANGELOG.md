@@ -5,6 +5,24 @@ something raises the middle number and says so here.
 
 ## Unreleased
 
+## 0.3.0 (2026-12-18)
+
+Errors that say what to change.
+
+- `check()`: is all well with this install? In the browser's console, `await InsurgeDemo.check()`
+  lists what is wrong, what puts each thing right, and a page about it. It also answers where the
+  assistant can't show at all.
+- `on("error", hear)` and `useOn("error", hear)`: each problem as it happens, for your error log.
+- `npx @insurge-ai/assistant verify <tag> --origin <your site>`: will the tag work there? Exit code
+  0 or 1, so it can sit in your deploy checks.
+- `ready()` settles to false as soon as the tag can't work, not after 20 seconds, and `useReady()`
+  gives `"loading"`, `"ready"` or `"off"`. A tag whose file never loads now says so in the console.
+- On localhost the small test mark turns red when something is wrong. Press it for the inspector.
+- `close()` now also shuts a `panel()` that floats at the side.
+- Rupee amounts in our cards are grouped the Indian way: ₹15,30,118.
+- Types: `identify()` needs an `email` (without one nothing was kept), and knows `company` and
+  `role`; `Ending.reason` and `A2uiTaken.why` list the words we use; new `Limits`, `Person`,
+  `Problem` and `CheckReport`.
 - `useSettle()` registers the list again when its `key` changes, as `useAction` and `usePlaybook`
   do for theirs. Before, the list kept its first key unless you named it in `deps`.
 - The README and the skill show the tag's address as it is in the dashboard, and link to the

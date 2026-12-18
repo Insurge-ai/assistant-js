@@ -73,6 +73,40 @@ test("ready: true once the tag says it has loaded, false when it never does", as
   assert.equal(await ready(250, other), false);
 });
 
+test("ready: false at once when the tag says why it can't work here", async () => {
+  const { w } = page();
+  assistant(w);
+  setTimeout(() => { w.__insurgeDemoOff = { code: "agent_off" }; }, 120);
+  const started = Date.now();
+  assert.equal(await ready(10_000, w), false);
+  assert.ok(Date.now() - started < 2000);
+  // Switched off under an open page: it was loaded, and no longer works.
+  w.__insurgeDemoLoaded = true;
+  assert.equal(await ready(10_000, w), false);
+});
+
+test("a tag whose file never loads says so, and answers who waits", async (t) => {
+  const said = t.mock.method(console, "error", () => {});
+  const { w, added } = page();
+  w.location = { origin: "https://app.example" };
+  const d: any = install({ src: "https://chat.example/embed/abc.js" }, w);
+  const heard: any[] = [];
+  d.on("error", (p: any) => heard.push(p.code));
+  d.context({ role: "Front desk" });
+  const early = d.check();
+  added[0].onerror();
+  assert.deepEqual(heard, ["tag_not_loaded"]);
+  for (const report of [await early, await d.check()]) {
+    assert.equal(report.ok, false);
+    assert.equal(report.site, "https://app.example");
+    assert.match(report.problems[0].fix, /script-src lacks https:\/\/chat\.example/);
+  }
+  assert.equal(await ready(10_000, w), false);
+  assert.match(String(said.mock.calls[0].arguments[0]), /tag_not_loaded/);
+  // The rest waits for a tag that loads later.
+  assert.deepEqual(d._q.map((c: any) => c[0]), ["on", "context"]);
+});
+
 test("takeAway undoes a function now, and a promised one when it comes", async () => {
   let n = 0;
   takeAway(() => n++);

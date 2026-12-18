@@ -38,6 +38,25 @@ assistant.action({
 arrives. `ready()` settles to true once it has. Every type of the page API comes from here:
 `import type { Action, Playbook } from "@insurge-ai/assistant"`.
 
+## When nothing shows
+
+In the browser's console:
+
+```js
+await InsurgeDemo.check()
+```
+
+It lists what is wrong, and for each thing what to change and a page about it. To ask from a
+terminal or your deploy checks, before anyone opens the page:
+
+```bash
+npx @insurge-ai/assistant verify https://demo.insurgeai.com/embed/YOUR_CODE.js --origin https://app.example.com
+```
+
+In your code, `ready()` settles to false as soon as the tag can't work here, and
+`assistant.on("error", (problem) => …)` hears each problem as it happens.
+[Every problem and its fix](https://docs.insurgeai.com/docs/developers/assistant/troubleshooting)
+
 ## React
 
 ```tsx
@@ -66,6 +85,7 @@ your component's newest state; give `deps` when its name, title or schema should
 | `useFacts(facts)` | `context()`: one per page, each call replaces the last |
 | `useLimits(def)` | `limits()`: it only gets tighter, so it is never undone |
 | `useOn(type, hear)` | `on()` |
+| `useReady()` | `"loading"`, `"ready"` or `"off"`: show your own help when it is off |
 | `useAssistant()` | the object, for `ask()`, `start()`, `showMe()`, `open()` |
 
 ## Our cards in your chat (A2UI)

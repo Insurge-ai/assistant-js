@@ -15,11 +15,11 @@
 // component's newest state; the rest (name, title, schema) is read when it
 // registers, and again whenever one of `deps` changes.
 
-import { createContext, useContext, useEffect, useRef, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { assistant, following, install, takeAway, type InstallOptions } from "./index";
+import { assistant, following, install, ready, takeAway, type InstallOptions } from "./index";
 import type {
-  Action, ChatPlace, Ending, Files, InsurgeDemo, OpenList, Panel, Playbook, Records,
+  Action, ChatPlace, Ending, Files, InsurgeDemo, Limits, OpenList, Panel, Playbook, Problem, Records,
 } from "./index";
 
 const Assistant = createContext<InsurgeDemo | null>(null);
@@ -41,6 +41,19 @@ export function useAssistant(): InsurgeDemo | null {
   const given = useContext(Assistant);
   if (given) return given;
   return typeof window === "undefined" ? null : assistant();
+}
+
+/** "loading" until the tag has loaded, then "ready"; "off" when it can't work
+ *  here, so your own help can show in its place. `check()` says why. */
+export function useReady(): "loading" | "ready" | "off" {
+  const on = useAssistant();
+  const [is, set] = useState<"loading" | "ready" | "off">("loading");
+  useEffect(() => {
+    let here = true;
+    if (on) void ready().then((yes) => { if (here) set(yes ? "ready" : "off"); });
+    return () => { here = false; };
+  }, [on]);
+  return is;
 }
 
 /** Registers while mounted; `make` is called with the newest definition. */
@@ -108,7 +121,7 @@ export function useFacts(facts: Record<string, unknown> | null | undefined): voi
 }
 
 /** What we never do here. It only gets tighter, so it is not undone. */
-export function useLimits(def: { only_actions?: boolean; never?: string[] } | null | undefined): void {
+export function useLimits(def: Limits | null | undefined): void {
   const on = useAssistant();
   const key = def ? JSON.stringify(def) : "";
   useEffect(() => {
@@ -118,9 +131,11 @@ export function useLimits(def: { only_actions?: boolean; never?: string[] } | nu
 }
 
 /** Hears a kind of news while mounted: "handback" when a task we were handed
- *  is over, "line" for each line of ours during one. */
+ *  is over, "line" for each line of ours during one, "error" when something is
+ *  wrong, with what puts it right. */
 export function useOn(type: "handback", hear: (end: Ending) => void): void;
 export function useOn(type: "line", hear: (line: { task: string; id: string; kind: "step" | "said" | "ask"; text: string }) => void): void;
+export function useOn(type: "error", hear: (problem: Problem) => void): void;
 export function useOn(type: string, hear: (news: any) => void): void;
 export function useOn(type: string, hear: (news: any) => void): void {
   const on = useAssistant();
