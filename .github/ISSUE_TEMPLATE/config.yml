@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://docs.insurgeai.com/docs/developers/assistant
+    about: The quickstart, every call and its options, and what to do when nothing shows
+  - name: Security
+    url: https://github.com/Insurge-ai/assistant-js/blob/main/SECURITY.md
+    about: Write to security@insurgeai.com, not here

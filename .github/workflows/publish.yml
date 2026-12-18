@@ -1,0 +1,53 @@
+# Publishes @insurge-ai/assistant to npm when a maintainer publishes a GitHub
+# release tagged assistant-vX.Y.Z. npm trusts this file by name (package
+# settings, Trusted Publisher), so there is no token here, and npm adds the
+# provenance: which commit and which run built the package.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  assistant:
+    name: assistant
+    if: startsWith(github.event.release.tag_name, 'assistant-v')
+    runs-on: ubuntu-latest # trusted publishing needs a runner of GitHub's own
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: assistant
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+      - name: The tag, the version and the changelog agree
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: node scripts/check-release.mjs "$TAG" >> "$GITHUB_OUTPUT"
+      - run: npm ci --no-audit --no-fund
+        if: steps.version.outputs.publish == 'yes'
+      - name: Type-check, build and test
+        if: steps.version.outputs.publish == 'yes'
+        run: npm run typecheck && npm run build && npm test
+      - name: Publish
+        if: steps.version.outputs.publish == 'yes'
+        env:
+          DIST_TAG: ${{ steps.version.outputs.dist_tag }}
+        run: |
+          npm install --global npm@11.21.3   # trusted publishing needs 11.5.1 or later
+          npm publish --tag "$DIST_TAG"

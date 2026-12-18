@@ -9,7 +9,8 @@ asking before anything is saved.
 | `assistant/` | [`@insurge-ai/assistant`](https://www.npmjs.com/package/@insurge-ai/assistant): puts the tag on your page, keeps calls made before it loads, every type of the page API, React hooks (`/react`) and our cards drawn with A2UI (`/a2ui`). |
 | `starter/` | City Lab, bare: a small lab app with nothing of Insurge in it, to practise on. |
 
-The guide is at https://docs.insurgeai.com/docs/developers/assistant.
+Start with the [quickstart](https://docs.insurgeai.com/docs/developers/assistant/quickstart). The
+whole guide is at https://docs.insurgeai.com/docs/developers/assistant.
 
 ## What you need
 
@@ -45,8 +46,22 @@ The page API's types, the list reader and our card list come from
 
 ## Releasing
 
-Bump `version` in `assistant/package.json`, move `Unreleased` in `assistant/CHANGELOG.md` under
-it, then from `assistant/`: `npm publish` (it builds first) and tag `assistant-vX.Y.Z`.
+1. In a pull request: bump `version` in `assistant/package.json` (`npm version X.Y.Z
+   --no-git-tag-version`), and move what is under Unreleased in `assistant/CHANGELOG.md` to
+   `## X.Y.Z (YYYY-MM-DD)`. Merge it.
+2. On GitHub, draft a release from `main` with the new tag `assistant-vX.Y.Z` and that part of the
+   changelog, then press **Publish release**.
+
+`.github/workflows/publish.yml` checks that the tag, the version and the changelog agree, runs the
+tests and publishes to npm. A version with a dash, such as `1.0.0-beta.1`, goes out as `next`, so
+`npm install` doesn't pick it up. A version that is on npm already is left alone.
+
+A maintainer sets this up once, on npmjs.com: the package's settings, Trusted Publisher, GitHub
+Actions, with organization `Insurge-ai`, repository `assistant-js` and workflow `publish.yml`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 

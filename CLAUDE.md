@@ -20,6 +20,7 @@ Rules for this repo that the code does not say. The README has the layout and co
 - React and `@a2ui/*` are optional peers, devDependencies only for the tests; never a dependency.
 - Write for the client: the package README and `skill/` are what a client's developer (or their
   coding agent) reads. Plain words, no internal names.
-- Changes reach `main` through pull requests. A release is a version bump, `npm publish` from
-  `assistant/` (public npm), and an `assistant-vX.Y.Z` tag. A version on npm stays: after 72 hours
-  it can only be deprecated, never taken back.
+- Changes reach `main` through pull requests, each with a line under Unreleased in the changelog. A
+  release is a version bump in a pull request, then a GitHub release tagged `assistant-vX.Y.Z`, which
+  publishes to npm (`publish.yml`). A person presses Publish release, never an agent: a version on
+  npm stays, and after 72 hours it can only be deprecated, never taken back.

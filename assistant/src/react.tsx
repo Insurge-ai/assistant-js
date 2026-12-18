@@ -2,7 +2,7 @@
 // when its component mounts and takes the thing away when it unmounts, so a
 // screen's actions exist only while that screen is up.
 //
-//   <AssistantProvider src="https://MEETING-HOST/embed/YOUR-CODE.js">
+//   <AssistantProvider src="https://demo.insurgeai.com/embed/YOUR_CODE.js">
 //     <App />
 //   </AssistantProvider>
 //
@@ -77,7 +77,7 @@ export function usePlaybook(def: Playbook | null | undefined, deps: readonly unk
 
 /** What only the person can answer, kept by your page as a list. */
 export function useSettle(def: OpenList | null | undefined, deps: readonly unknown[] = []): void {
-  useRegistered(def, deps, (on, d) => on.settle(d));
+  useRegistered(def, [def?.key, ...deps], (on, d) => on.settle(d));
 }
 
 /** Files they can give in the chat. */
