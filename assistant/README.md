@@ -10,13 +10,34 @@ every type.
 - [Which call do I need?](https://docs.insurgeai.com/docs/developers/assistant/which-call): every call by what you want it to do
 - [Reference](https://docs.insurgeai.com/docs/developers/assistant/reference): every call, hook and option
 
+## Try it now
+
+In your app's folder (Next.js, Vite, React Router, Create React App, or a plain page):
+
 ```bash
-npm install @insurge-ai/assistant
+npx @insurge-ai/assistant init
 ```
+
+It makes a sandbox assistant and puts it in your app, after showing you what it would change. No
+sign-up. A sandbox works on `http://localhost` only, is typed to, answers 50 questions a day and is
+deleted after seven days; the claim link it prints keeps it. No app at hand?
+`npx @insurge-ai/assistant init --new my-app` makes a small one.
+
+To make the sandbox it sends your app's name (from `package.json`, or `--name`), and nothing else
+about your app.
+`--dry-run` shows the plan and stops; a script or a coding agent needs `--yes`.
+
+## With your own agent
 
 You need an Insurge workspace with the in-app assistant switched on. The tag's address
 (`https://demo.insurgeai.com/embed/YOUR_CODE.js` below) is on your agent's Install tab in the
-Insurge dashboard, where you also decide what the assistant knows and may do. The package is optional:
+Insurge dashboard, where you also decide what the assistant knows and may do.
+
+```bash
+npx @insurge-ai/assistant init https://demo.insurgeai.com/embed/YOUR_CODE.js
+```
+
+Or by hand, with `npm install @insurge-ai/assistant` and the code below. The package is optional:
 the tag pasted into your page gives you the same calls.
 
 ## Any page
@@ -152,6 +173,8 @@ npm install && npm run build      # dist/
 npm test                          # the loader, the queue, the helpers (Node)
 npm run test:browser              # the hooks in a real React and Chromium
 ```
+
+`template/` is the app `init --new` makes.
 
 How to report a bug or send a change is in [CONTRIBUTING.md](https://github.com/Insurge-ai/assistant-js/blob/main/CONTRIBUTING.md).
 

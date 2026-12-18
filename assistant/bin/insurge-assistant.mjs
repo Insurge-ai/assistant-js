@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Will the tag work on a site? Asks the server the tag comes from, with no browser:
+// init: the assistant in the app in this folder (init.mjs, beside this file).
+//
+// verify: will the tag work on a site? Asks the server the tag comes from, with no browser:
 //
 //   npx @insurge-ai/assistant verify https://demo.insurgeai.com/embed/YOUR_CODE.js --origin https://app.example.com
 //
@@ -10,7 +12,11 @@
 import { fileURLToPath } from "node:url";
 import { realpathSync } from "node:fs";
 
-const USAGE = "Usage: npx @insurge-ai/assistant verify <the tag's address> [--origin https://app.example.com] [--json]";
+import { init, USAGE as INIT_USAGE } from "./init.mjs";
+
+const VERIFY_USAGE = `Usage: npx @insurge-ai/assistant verify <the tag's address> [--origin https://app.example.com] [--json]
+
+  Will the tag work on that site? Exit code 0 when it will, 1 when something stops it.`;
 const DOCS = "https://docs.insurgeai.com/docs/developers/assistant/troubleshooting";
 
 /** The address as the agent's list of sites has it, or "" when it is none. */
@@ -57,12 +63,18 @@ export async function verify(src, origin, ask = fetch) {
 
 async function main(args) {
   const [command, ...rest] = args;
+  if (command === "init") return init(rest, { verify });
+  if (command !== "verify") {
+    const asked = ["--help", "-h", "help"].includes(command);
+    (asked ? console.log : console.error)(`${INIT_USAGE}\n\n${VERIFY_USAGE}`);
+    return asked ? 0 : 2;
+  }
   const json = rest.includes("--json");
   const at = rest.indexOf("--origin");
   const origin = at >= 0 ? rest[at + 1] ?? "" : "";
   const src = rest.find((one, i) => !one.startsWith("--") && (at < 0 || i !== at + 1));
-  if (command !== "verify" || !src || (at >= 0 && !origin)) {
-    console.error(USAGE);
+  if (!src || (at >= 0 && !origin)) {
+    console.error(VERIFY_USAGE);
     return 2;
   }
   const { exit, lines, problems } = await verify(src, origin);
