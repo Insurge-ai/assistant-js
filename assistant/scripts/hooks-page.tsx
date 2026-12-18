@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 
-import { AssistantProvider, useAction, useFacts, useLimits, useOn, usePanel, usePlaybook, useSettle } from "../src/react.tsx";
+import { AssistantProvider, useAction, useFacts, useLimits, useOn, usePanel, usePlaybook, useReady, useSettle } from "../src/react.tsx";
 
 const log: string[] = [];
 const heard: Record<string, (x: unknown) => void> = {};
@@ -27,6 +27,8 @@ let setScreen!: (s: string) => void;
 let setShown!: (b: boolean) => void;
 const got: unknown[] = [];
 (window as any).__got = got;
+const ready: string[] = [];
+(window as any).__ready = ready;
 
 function Screen({ name }: { name: string }) {
   const [count, set] = useState(0);
@@ -43,6 +45,8 @@ function App() {
   const [screen, s] = useState("patients");
   const [shown, sh] = useState(true);
   setScreen = s; setShown = sh;
+  const is = useReady();
+  if (ready.at(-1) !== is) ready.push(is);
   usePanel({ title: "Helper" });
   useLimits({ never: ["Delete"] });
   return shown ? <Screen name={screen} /> : null;

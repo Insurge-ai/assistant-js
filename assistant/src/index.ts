@@ -10,7 +10,7 @@
 //
 // Nothing here talks to us: it only adds the tag.
 
-import type { InsurgeDemo } from "@insurge-ai/page-types/insurge-demo";
+import type { CheckReport, InsurgeDemo, Problem } from "@insurge-ai/page-types/insurge-demo";
 
 export type * from "@insurge-ai/page-types/insurge-demo";
 export type { Lists, Grid } from "@insurge-ai/page-types/insurge-lists";
@@ -20,7 +20,7 @@ export type { Lists, Grid } from "@insurge-ai/page-types/insurge-lists";
 export const EARLY_CALLS = [
   "open", "close", "start", "identify", "ask", "context", "event", "dataAuth", "reset", "on",
   "action", "records", "playbook", "panel", "chat", "settle", "files", "lists", "limits",
-  "words", "refresh", "inspect", "showMe", "a2ui",
+  "words", "refresh", "inspect", "showMe", "a2ui", "check",
 ] as const;
 
 type Queued = [string, IArguments | unknown[], (value: unknown) => void];
@@ -74,22 +74,54 @@ export function install(opts: InstallOptions, w: Window & typeof globalThis = wi
   tag.async = true;
   tag.setAttribute(TAG_MARK, "");
   if (opts.inspect) tag.setAttribute("data-inspect", "");
+  tag.onerror = () => notLoaded(opts.src, w);
   (opts.into ?? w.document.head).appendChild(tag);
   return object;
 }
 
-/** Settles to true once the tag has loaded and taken over the early calls.
- *  With no tag on the page, one that failed to load, or one switched off in
- *  the dashboard (it says why in the console), it waits until `timeoutMs`
- *  (20 s) and settles to false. The tag keeps the queue's array when it takes
- *  over, so the array is no sign: the tag's own flag is. */
+/** What the tag leaves on the page: that it works, or why it doesn't. */
+interface Marks { __insurgeDemoLoaded?: boolean; __insurgeDemoOff?: Problem }
+
+/** The tag's file never came, so nothing of ours is there to say so: we do,
+ *  and answer who waits. The calls stay queued for a tag that loads later. */
+function notLoaded(src: string, w: Window & typeof globalThis): void {
+  const { origin } = new URL(src);
+  const why: Problem = {
+    code: "tag_not_loaded",
+    text: `The assistant's tag didn't load from ${origin}.`,
+    fix: `Open ${src} in a new tab. If it shows a script, something on this page stops it: an ad blocker, or a Content-Security-Policy whose script-src lacks ${origin}.`,
+    docs: "https://docs.insurgeai.com/docs/developers/assistant/troubleshooting#tag_not_loaded",
+    stops: true,
+  };
+  (w as Marks).__insurgeDemoOff = why;
+  console.error(`Insurge embed: ${why.text} ${why.fix} (${why.code}: ${why.docs})`);
+  const report: CheckReport = {
+    ok: false, problems: [why], site: w.location?.origin ?? "", test: false, frame: "not_opened",
+    gives: { actions: [], records: [], playbooks: [], lists: [], files: false },
+  };
+  const d = assistant(w) as unknown as Early & { check: () => Promise<CheckReport> };
+  d.check = () => Promise.resolve(report);
+  for (const call of [...(d._q ?? [])]) {
+    if (call[0] === "check") d._q!.splice(d._q!.indexOf(call), 1)[0][2](report);
+    const [type, hear] = call[0] === "on" ? Array.from(call[1]) : [];
+    if (type === "error" && typeof hear === "function") hear(why);
+  }
+}
+
+/** Settles to true once the tag has loaded and taken over the early calls, and
+ *  to false as soon as it can't: its file didn't load, the agent is off, or
+ *  this isn't one of its sites (`check()` says which, and what to change).
+ *  With no tag on the page it waits until `timeoutMs` (20 s). */
 export function ready(timeoutMs = 20000, w: Window & typeof globalThis = window): Promise<boolean> {
-  const loaded = () => (w as { __insurgeDemoLoaded?: boolean }).__insurgeDemoLoaded === true;
-  if (loaded()) return Promise.resolve(true);
+  // The queue's array is no sign: the tag keeps it when it takes over.
+  const known = () => ((w as Marks).__insurgeDemoOff ? false : (w as Marks).__insurgeDemoLoaded === true || undefined);
+  const now = known();
+  if (now !== undefined) return Promise.resolve(now);
   return new Promise((done) => {
     const started = Date.now();
     const look = () => {
-      if (loaded()) return done(true);
+      const is = known();
+      if (is !== undefined) return done(is);
       if (Date.now() - started >= timeoutMs) return done(false);
       w.setTimeout(look, 100);
     };

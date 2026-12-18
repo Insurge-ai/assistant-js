@@ -1,6 +1,6 @@
 {
   "name": "@insurge-ai/assistant",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The Insurge assistant in your own app: the tag, its types, React hooks, our cards as A2UI, and the list reader.",
   "license": "Apache-2.0",
   "repository": {
@@ -47,7 +47,11 @@
     },
     "./package.json": "./package.json"
   },
+  "bin": {
+    "insurge-assistant": "bin/insurge-assistant.mjs"
+  },
   "files": [
+    "bin",
     "dist",
     "skill",
     "README.md",
@@ -87,7 +91,7 @@
   "devDependencies": {
     "@a2ui/react": "0.17.1",
     "@a2ui/web_core": "0.18.0",
-    "@insurge-ai/page-types": "0.1.1",
+    "@insurge-ai/page-types": "0.2.0",
     "@types/react": "18.3.23",
     "react": "19.1.0",
     "react-dom": "19.1.0",

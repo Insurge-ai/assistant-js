@@ -2,7 +2,7 @@
 see, and that everything is taken away again. Needs `npm run build` first
 (esbuild comes with tsup) and Playwright for python3.13.
 
-    python3.13 scripts/hooks_in_browser.py      # from packages/assistant
+    python3.13 scripts/hooks_in_browser.py      # from assistant/
 """
 
 import asyncio
@@ -54,6 +54,13 @@ async def main() -> int:
                                        'action find_patients', 'playbook setup', 'settle open-patients', 'on handback']), first)
         tags = await page.evaluate("[...document.querySelectorAll('script[data-insurge-assistant]')].map(s => s.src)")
         check("the provider put the tag on the page once", tags == ["https://chat.example/embed/x.js"], tags)
+
+        # Its address is nobody's, so the file never comes.
+        await page.wait_for_function("window.__ready.at(-1) !== 'loading'", timeout=15000)
+        is_ready = await page.evaluate("window.__ready")
+        check("a tag whose file never loads: useReady() goes from loading to off", is_ready == ["loading", "off"], is_ready)
+        why = await page.evaluate("InsurgeDemo.check().then((r) => [r.ok, r.problems[0].code])")
+        check("and check() says why", why == [False, "tag_not_loaded"], why)
 
         await page.evaluate("__steps.count(5)")
         check("a re-render with new state registers nothing again", await log() == first, await log())
