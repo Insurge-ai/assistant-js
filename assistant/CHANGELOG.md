@@ -1,6 +1,16 @@
 # Changelog
 
-## 0.2.0
+What changes for an app that installs the package. Versions below 1.0: a change that breaks
+something raises the middle number and says so here.
+
+## Unreleased
+
+- `useSettle()` registers the list again when its `key` changes, as `useAction` and `usePlaybook`
+  do for theirs. Before, the list kept its first key unless you named it in `deps`.
+- The README and the skill show the tag's address as it is in the dashboard, and link to the
+  quickstart and the reference.
+
+## 0.2.0 (2026-12-17)
 
 - First public release, on npm under the Apache License 2.0. Nothing changes for an app that
   installed an earlier version, except where it comes from: no `.npmrc` or token is needed.
@@ -20,14 +30,14 @@
 - `chat({ a2ui: "insurge" | "basic" })`, `on("a2ui")` and `a2ui()` in the types, and `a2ui` among
   the calls that may be made before the tag has loaded.
 
-## 0.1.3 (preview)
+## 0.1.3 (preview, before public npm)
 
 - `form.saved`: for a form that stays on the screen after a save, a place that shows only then
   or a function that reads your own data. Without it such a form was taken as turned away, and
   the assistant said the save had not gone through.
 - Lists: a name and the same name with an s or es on the end are asked about as one thing.
 
-## 0.1.2 (preview)
+## 0.1.2 (preview, before public npm)
 
 - Lists: `draft()` takes its columns from `find()`'s rows, so `name` and `fields` no longer
   narrow them in TypeScript (`fields: { price: … }` was an error).
@@ -36,13 +46,13 @@
 - The guide: the Install tab's name, the rule for `event()` names, and `to`/`from` shown on a field
   that isn't a record.
 
-## 0.1.1 (preview)
+## 0.1.1 (preview, before public npm)
 
 - React: functions anywhere in a definition now see the component's newest state, not only those
   at the top. A playbook step's `check` and `open`, and a form's `get` and `set`, used to keep the
   state of the render that registered them.
 
-## 0.1.0 (preview)
+## 0.1.0 (preview, before public npm)
 
 - `install()`, `assistant()`, `ready()`: the tag, the early-call queue and the flag that it has loaded.
 - Every type of the page API, from `packages/page-types`.

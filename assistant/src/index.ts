@@ -5,7 +5,7 @@
 // loaded, and brings the types. The guide is README.md beside this file.
 //
 //   import { install } from "@insurge-ai/assistant";
-//   const assistant = install({ src: "https://MEETING-HOST/embed/YOUR-CODE.js" });
+//   const assistant = install({ src: "https://demo.insurgeai.com/embed/YOUR_CODE.js" });
 //   assistant.context({ role: "Front desk" });       // fine before the tag has loaded
 //
 // Nothing here talks to us: it only adds the tag.

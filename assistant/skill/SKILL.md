@@ -18,7 +18,7 @@ Read the section of the guide for the call you are about to write before writing
 
 ```ts
 import { install } from "@insurge-ai/assistant";
-const assistant = install({ src: "https://MEETING-HOST/embed/CODE.js" });   // from the dashboard
+const assistant = install({ src: "https://demo.insurgeai.com/embed/YOUR_CODE.js" });   // from the dashboard
 ```
 
 React: wrap the app in `<AssistantProvider src="…">` and use the hooks from

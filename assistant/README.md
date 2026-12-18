@@ -4,15 +4,19 @@ The Insurge assistant in your own app. It sees the page your person is on, answe
 does things for them through your app's own screens and functions, after a yes.
 
 This package puts the tag on your page, keeps calls made before the tag has loaded, and brings
-every type. The whole guide is at https://docs.insurgeai.com/docs/developers/assistant.
+every type.
+
+- [Quickstart](https://docs.insurgeai.com/docs/developers/assistant/quickstart): one page and one function, until it answers
+- [Which call do I need?](https://docs.insurgeai.com/docs/developers/assistant/which-call): every call by what you want it to do
+- [Reference](https://docs.insurgeai.com/docs/developers/assistant/reference): every call, hook and option
 
 ```bash
 npm install @insurge-ai/assistant
 ```
 
 You need an Insurge workspace with the in-app assistant switched on. The tag's address
-(`https://MEETING-HOST/embed/YOUR-CODE.js` below) is on your agent's Install tab in the Insurge
-dashboard, where you also decide what the assistant knows and may do. The package is optional:
+(`https://demo.insurgeai.com/embed/YOUR_CODE.js` below) is on your agent's Install tab in the
+Insurge dashboard, where you also decide what the assistant knows and may do. The package is optional:
 the tag pasted into your page gives you the same calls.
 
 ## Any page
@@ -20,7 +24,7 @@ the tag pasted into your page gives you the same calls.
 ```ts
 import { install } from "@insurge-ai/assistant";
 
-const assistant = install({ src: "https://MEETING-HOST/embed/YOUR-CODE.js" });   // from the dashboard
+const assistant = install({ src: "https://demo.insurgeai.com/embed/YOUR_CODE.js" });   // from the dashboard
 assistant.panel({ title: "Clinic helper" });
 assistant.context({ role: "Front desk", modules: ["Registration"] });
 assistant.action({
@@ -39,7 +43,7 @@ arrives. `ready()` settles to true once it has. Every type of the page API comes
 ```tsx
 import { AssistantProvider, useAction, useFacts, usePanel } from "@insurge-ai/assistant/react";
 
-<AssistantProvider src="https://MEETING-HOST/embed/YOUR-CODE.js"><App /></AssistantProvider>
+<AssistantProvider src="https://demo.insurgeai.com/embed/YOUR_CODE.js"><App /></AssistantProvider>
 
 function Patients({ user }) {
   usePanel({ title: "Clinic helper" });
@@ -127,8 +131,9 @@ Copy the folder into `.claude/skills/insurge-assistant/` (Claude Code) or point 
 npm install && npm run build      # dist/
 npm test                          # the loader, the queue, the helpers (Node)
 npm run test:browser              # the hooks in a real React and Chromium
-npm publish                       # maintainers: public npm, after a version bump
 ```
+
+How to report a bug or send a change is in [CONTRIBUTING.md](https://github.com/Insurge-ai/assistant-js/blob/main/CONTRIBUTING.md).
 
 ## Licence
 

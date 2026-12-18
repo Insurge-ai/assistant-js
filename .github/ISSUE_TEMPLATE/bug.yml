@@ -1,0 +1,40 @@
+name: Something doesn't work
+description: A bug in the package, its types, the hooks, the cards or the starter app
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out your tag's address, keys, and anything about your customers.
+        A security problem goes to security@insurgeai.com instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: From `npm ls @insurge-ai/assistant`, or "script tag" if you don't use the package
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: The code that shows it
+      description: The smallest piece that still does it
+      render: tsx
+  - type: textarea
+    id: console
+    attributes:
+      label: What the browser's console says
+      description: Lines that start with "Insurge embed:" often name the cause
+      render: text
+  - type: input
+    id: where
+    attributes:
+      label: Browser and framework
+      placeholder: Chrome 150, Next.js 16, React 19

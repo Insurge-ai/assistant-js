@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 
-import { AssistantProvider, useAction, useFacts, useLimits, useOn, usePanel, usePlaybook } from "../src/react.tsx";
+import { AssistantProvider, useAction, useFacts, useLimits, useOn, usePanel, usePlaybook, useSettle } from "../src/react.tsx";
 
 const log: string[] = [];
 const heard: Record<string, (x: unknown) => void> = {};
@@ -12,6 +12,7 @@ const registered: Record<string, any> = {};
 (window as any).InsurgeDemo = {
   action(d: any) { log.push("action " + d.name); registered[d.name] = d; return () => log.push("gone " + d.name); },
   playbook(d: any) { log.push("playbook " + d.key); return () => log.push("gone playbook " + d.key); },
+  settle(d: any) { log.push("settle " + d.key); return () => log.push("gone settle " + d.key); },
   panel(d: any) { log.push("panel " + (d.title || "")); return () => log.push("gone panel"); },
   context(f: any) { log.push("context " + JSON.stringify(f)); return true; },
   limits(d: any) { log.push("limits " + JSON.stringify(d)); return true; },
@@ -33,6 +34,7 @@ function Screen({ name }: { name: string }) {
   useFacts({ screen: name, role: "Front desk" });
   useAction({ name: "find_" + name, title: "Find", effect: "read", execute: () => "count " + count }, [name]);
   usePlaybook({ key: "setup", title: "Set up", steps: [] });
+  useSettle({ key: "open-" + name, title: "What is open", items: () => [], answer: () => {} });
   useOn("handback", (end) => got.push([name, count, end]));
   return null;
 }

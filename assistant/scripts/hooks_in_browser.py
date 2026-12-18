@@ -48,10 +48,10 @@ async def main() -> int:
 
         await page.evaluate("__steps.mount()")
         first = await log()
-        check("mounted: panel, limits, facts, action, playbook, listener, once each",
+        check("mounted: panel, limits, facts, action, playbook, list, listener, once each",
               sorted(first) == sorted(['panel Helper', 'limits {"never":["Delete"]}',
                                        'context {"screen":"patients","role":"Front desk"}',
-                                       'action find_patients', 'playbook setup', 'on handback']), first)
+                                       'action find_patients', 'playbook setup', 'settle open-patients', 'on handback']), first)
         tags = await page.evaluate("[...document.querySelectorAll('script[data-insurge-assistant]')].map(s => s.src)")
         check("the provider put the tag on the page once", tags == ["https://chat.example/embed/x.js"], tags)
 
@@ -70,11 +70,14 @@ async def main() -> int:
               and 'context {"screen":"orders","role":"Front desk"}' in now
               and not any(x.startswith("playbook") or x.startswith("gone playbook") for x in now), now)
 
+        check("the list of questions follows its key, with no deps given",
+              "gone settle open-patients" in now and "settle open-orders" in now, now)
+
         before = len(await log())
         await page.evaluate("__steps.hide()")
         now = (await log())[before:]
-        check("the screen unmounted: its action, playbook and listener are taken away",
-              sorted(now) == sorted(["gone find_orders", "gone playbook setup", "gone on handback"]), now)
+        check("the screen unmounted: its action, playbook, list and listener are taken away",
+              sorted(now) == sorted(["gone find_orders", "gone playbook setup", "gone settle open-orders", "gone on handback"]), now)
 
         before = len(await log())
         await page.evaluate("__steps.unmount()")
