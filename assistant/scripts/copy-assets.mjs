@@ -11,10 +11,11 @@ const here = dirname(dirname(fileURLToPath(import.meta.url)));
 const shared = dirname(createRequire(import.meta.url).resolve("@insurge-ai/page-types/package.json"));
 copyFileSync(join(shared, "lists.js"), join(here, "dist", "lists.js"));
 copyFileSync(join(shared, "insurge-lists.d.ts"), join(here, "dist", "insurge-lists.d.ts"));
-// react.js and a2ui.js import "./index" (and "./react"): point them at the built files.
-for (const name of ["react.js", "a2ui.js"]) {
+// The built files and their types import each other by full name ("./index.js"): Node
+// asks for it, and so does TypeScript on Node's own settings (nodenext).
+for (const name of ["react.js", "a2ui.js", "index.d.ts", "react.d.ts", "a2ui.d.ts"]) {
   const file = join(here, "dist", name);
-  writeFileSync(file, readFileSync(file, "utf8").replace(/from "\.\/index"/g, 'from "./index.js"').replace(/from "\.\/react"/g, 'from "./react.js"'));
+  writeFileSync(file, readFileSync(file, "utf8").replace(/(from ["'])(\.\/(?:index|react|insurge-lists))(["'])/g, "$1$2.js$3"));
 }
 // The catalog, for a renderer of another kind (a2ui.js has it inside too).
 copyFileSync(join(shared, "a2ui-catalog.json"), join(here, "dist", "a2ui-catalog.json"));

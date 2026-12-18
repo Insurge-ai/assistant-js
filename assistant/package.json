@@ -82,7 +82,8 @@
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsup && node scripts/copy-assets.mjs",
+    "build": "rm -rf dist && tsup && node scripts/copy-assets.mjs && npm run -s check:types",
+    "check:types": "tsc --noEmit --strict --jsx react-jsx --target es2022 --lib es2022,dom --types react --module nodenext scripts/types-as-installed.tsx",
     "typecheck": "tsc --noEmit -p .",
     "test": "node --experimental-transform-types --no-warnings --test 'src/__tests__/*.test.ts'",
     "test:browser": "npm run build && python3.13 scripts/hooks_in_browser.py",

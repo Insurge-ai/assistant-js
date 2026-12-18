@@ -12,7 +12,7 @@ body:
     attributes:
       label: Version
       description: From `npm ls @insurge-ai/assistant`, or "script tag" if you don't use the package
-      placeholder: 0.2.0
+      placeholder: 0.3.0
     validations:
       required: true
   - type: textarea
