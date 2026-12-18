@@ -16,6 +16,12 @@ Read the section of the guide for the call you are about to write before writing
 
 ## Install
 
+`npx @insurge-ai/assistant init <tag address> --yes` in the app's folder writes one file of ours,
+adds it to the layout or the entry file, and puts the address in `.env.local` (Next.js, Vite, React
+Router, Create React App, a plain page). Without an address it makes a sandbox to try, on
+`http://localhost` only. `--dry-run` first shows what it would change. `.insurge/` then holds the
+sandbox's claim link, which is a key to it: never commit or print it. By hand:
+
 ```ts
 import { install } from "@insurge-ai/assistant";
 const assistant = install({ src: "https://demo.insurgeai.com/embed/YOUR_CODE.js" });   // from the dashboard
