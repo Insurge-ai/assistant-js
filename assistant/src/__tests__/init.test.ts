@@ -80,6 +80,9 @@ test("our import goes after the last one, in the file's own style", () => {
   assert.equal(withImport(long, "", "./z"), "import {\n  a,\n  b,\n} from './x'\nimport './y.css'\nimport './z'\n\nrun()\n");
   assert.equal(withImport('import a from "a"; // why\nimport("later");\n', "{ B }", "./b"), 'import a from "a"; // why\nimport { B } from "./b";\nimport("later");\n');
   assert.equal(withImport('"use client";\nrun();\n', "", "./z"), '"use client";\nimport "./z";\nrun();\n');
+  // Windows line endings.
+  assert.ok(withImport('"use client";\r\nrun();\r\n', "", "./z").startsWith('"use client";\r\nimport "./z";'));
+  assert.ok(withImport("import a from 'a';\r\nrun();\r\n", "", "./z").includes("'a';\nimport './z';\r\nrun();"));
 });
 
 test("in a pages/_app, beside the one Component it draws", () => {

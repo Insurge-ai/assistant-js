@@ -168,7 +168,7 @@ export function withImport(text, what, from) {
     const at = last.index + last[0].length;
     return `${text.slice(0, at)}\n${line}${text.slice(at)}`;
   }
-  const directive = text.match(/^\s*["']use [a-z]+["'];?[ \t]*\n/)?.[0] ?? "";
+  const directive = text.match(/^\s*["']use [a-z]+["'];?[ \t]*\r?\n/)?.[0] ?? "";
   return `${directive}${line}\n${text.slice(directive.length)}`;
 }
 
