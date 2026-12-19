@@ -5,6 +5,20 @@ something raises the middle number and says so here.
 
 ## Unreleased
 
+## 0.4.0 (2026-12-19)
+
+Try it before you sign up.
+
+- `npx @insurge-ai/assistant init`: the assistant in the app in this folder (Next.js, Vite, React
+  Router, Create React App, or a plain page). With no address it makes a sandbox: no sign-up,
+  `http://localhost` only, typed to, 50 questions a day, seven days, and a link to keep it. With
+  your tag's address it sets up your own agent. It shows what it would change and waits for a yes.
+- `init --new my-app`: a small orders app with an assistant in it that looks orders up and fills in
+  the app's own form, to try and to change.
+- A `panel()` is the one place to ask: an agent's ask box at the bottom of the page is put away
+  while the panel is there. Before, both showed, and a first question asked in the panel of such
+  an agent got no answer. This is in the tag, so every version of this package has it.
+- `Problem.code` has `"sandbox_site"`: a sandbox's tag on a page that isn't on `http://localhost`.
 - The types work on TypeScript's `nodenext` setting with library checks on. Before, they gave two
   errors there (TS2834 and TS2835).
 

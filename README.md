@@ -9,10 +9,16 @@ asking before anything is saved.
 | `assistant/` | [`@insurge-ai/assistant`](https://www.npmjs.com/package/@insurge-ai/assistant): puts the tag on your page, keeps calls made before it loads, every type of the page API, React hooks (`/react`) and our cards drawn with A2UI (`/a2ui`). |
 | `starter/` | City Lab, bare: a small lab app with nothing of Insurge in it, to practise on. |
 
-Start with the [quickstart](https://docs.insurgeai.com/docs/developers/assistant/quickstart). The
+Try it in your own app, with no sign-up:
+
+```bash
+npx @insurge-ai/assistant init
+```
+
+Then the [quickstart](https://docs.insurgeai.com/docs/developers/assistant/quickstart). The
 whole guide is at https://docs.insurgeai.com/docs/developers/assistant.
 
-## What you need
+## What you need for your own agent
 
 An Insurge workspace with the in-app assistant switched on. You make the agent in the Insurge
 dashboard (what it knows, how it talks, what it may do) and copy its tag from the agent's Install
